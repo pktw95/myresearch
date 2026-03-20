@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Post 1 — The Field of Study | PROM04 Research Blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+<style>
+  :root {
+    --cream:   #f5f0e8;
+    --paper:   #faf7f2;
+    --ink:     #1a1410;
+    --ink2:    #3d3530;
+    --muted:   #8a7f74;
+    --rule:    #ddd6cc;
+    --red:     #c0392b;
+    --teal:    #0a7c6e;
+    --gold:    #b07c2a;
+    --playfair:'Playfair Display', Georgia, serif;
+    --dm:      'DM Sans', sans-serif;
+    --mono:    'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink2);
+    font-family: var(--dm);
+    font-size: 17px;
+    line-height: 1.85;
+    overflow-x: hidden;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 18px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .masthead::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 59px,
+      rgba(255,255,255,0.04) 59px,
+      rgba(255,255,255,0.04) 60px
+    );
+  }
+
+  .masthead-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .blog-name {
+    font-family: var(--playfair);
+    font-size: 1.1rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .blog-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.45);
+    margin-top: 4px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--cream);
+    border-bottom: 2px solid var(--ink);
+    padding: 72px 28px 60px;
+  }
+
+  .hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .post-kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: rise 0.7s 0.1s ease forwards;
+  }
+
+  .post-kicker::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--red);
+    opacity: 0.3;
+    max-width: 200px;
+  }
+
+  .hero h1 {
+    font-family: var(--playfair);
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: rise 0.7s 0.2s ease forwards;
+  }
+
+  .hero-deck {
+    font-family: var(--dm);
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--ink2);
+    max-width: 640px;
+    line-height: 1.75;
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+    opacity: 0;
+    animation: rise 0.7s 0.3s ease forwards;
+  }
+
+  .byline {
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: rise 0.7s 0.4s ease forwards;
+  }
+
+  .byline-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--playfair);
+    font-style: italic;
+    color: var(--cream);
+    font-size: 1.1rem;
+  }
+
+  .byline-text { font-size: 0.85rem; }
+  .byline-name { font-weight: 500; color: var(--ink); }
+  .byline-meta { color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+
+  /* ── LAYOUT ── */
+  .content-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 28px;
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 64px;
+    align-items: start;
+    padding-top: 64px;
+    padding-bottom: 100px;
+  }
+
+  @media (max-width: 700px) {
+    .content-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .sidebar { display: none; }
+  }
+
+  /* ── ARTICLE ── */
+  article h2 {
+    font-family: var(--playfair);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 52px 0 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+    letter-spacing: -0.01em;
+  }
+
+  article h2:first-child { margin-top: 0; }
+
+  article h3 {
+    font-family: var(--dm);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin: 36px 0 12px;
+  }
+
+  article p {
+    margin-bottom: 22px;
+    color: var(--ink2);
+    font-weight: 300;
+  }
+
+  article p strong { font-weight: 500; color: var(--ink); }
+
+  article p:first-of-type {
+    font-size: 1.08rem;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  /* ── DROP CAP ── */
+  .drop-cap::first-letter {
+    font-family: var(--playfair);
+    font-size: 4.8rem;
+    font-weight: 900;
+    float: left;
+    line-height: 0.78;
+    margin-right: 10px;
+    margin-top: 10px;
+    color: var(--ink);
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    font-family: var(--playfair);
+    font-size: 1.35rem;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.5;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 24px 0;
+    margin: 44px 0;
+  }
+
+  /* ── FACT BOX ── */
+  .fact-box {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 28px 32px;
+    margin: 40px 0;
+    border-radius: 2px;
+  }
+
+  .fact-box-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .fact-box p,
+  article .fact-box p {
+    color: rgba(245,240,232,0.88) !important;
+    font-size: 0.95rem;
+    margin-bottom: 0;
+    font-weight: 300;
+  }
+
+  /* ── DOMAIN CARDS ── */
+  .domain-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 32px 0;
+  }
+
+  .domain-card {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 22px 24px;
+    border: 1px solid var(--rule);
+    background: #fff;
+    border-radius: 2px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+
+  .domain-card:hover {
+    border-color: var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .domain-icon {
+    font-size: 1.6rem;
+    min-width: 40px;
+    line-height: 1;
+    padding-top: 4px;
+  }
+
+  .domain-title {
+    font-family: var(--dm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .domain-body {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* ── STAT ROW ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--rule);
+    margin: 40px 0;
+    background: #fff;
+  }
+
+  .stat-cell {
+    padding: 24px 20px;
+    border-right: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .stat-cell:last-child { border-right: none; }
+
+  .stat-val {
+    font-family: var(--playfair);
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-val.red { color: var(--red); }
+  .stat-val.teal { color: var(--teal); }
+  .stat-val.gold { color: var(--gold); }
+
+  .stat-desc {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── NUMBERED LIST ── */
+  .numbered-list { margin: 20px 0 28px; padding: 0; list-style: none; }
+
+  .numbered-list li {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 18px;
+    font-size: 0.92rem;
+    font-weight: 300;
+    color: var(--ink2);
+    line-height: 1.7;
+  }
+
+  .numbered-list li::before {
+    content: attr(data-n);
+    font-family: var(--playfair);
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--rule);
+    line-height: 1;
+    min-width: 28px;
+    padding-top: 3px;
+  }
+
+  /* ── INTERSECTION BOX ── */
+  .intersection {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--teal);
+    padding: 30px 32px;
+    margin: 40px 0;
+  }
+
+  .intersection-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+
+  .intersection p {
+    font-size: 0.95rem;
+    color: var(--ink2);
+    margin-bottom: 0;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar { position: sticky; top: 32px; }
+
+  .sidebar-card {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--ink);
+    padding: 24px 22px;
+    margin-bottom: 24px;
+  }
+
+  .sidebar-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .sidebar-card h4 {
+    font-family: var(--playfair);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .sidebar-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin: 0;
+    font-weight: 300;
+  }
+
+  .toc { list-style: none; }
+
+  .toc li {
+    border-bottom: 1px solid var(--rule);
+    padding: 9px 0;
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: var(--ink2);
+    cursor: pointer;
+    transition: color 0.2s;
+    display: flex;
+    gap: 10px;
+  }
+
+  .toc li:last-child { border-bottom: none; }
+  .toc li:hover { color: var(--teal); }
+
+  .toc-num {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--muted);
+    padding-top: 3px;
+    min-width: 18px;
+  }
+
+  .key-term {
+    font-size: 0.82rem;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 300;
+    color: var(--ink2);
+  }
+
+  .key-term:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .key-term strong {
+    display: block;
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 0.8rem;
+    margin-bottom: 3px;
+    font-family: var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ── REFERENCES ── */
+  .ref-list {
+    list-style: none;
+    margin: 8px 0 28px;
+    padding: 0;
+  }
+
+  .ref-list li {
+    font-size: 0.84rem;
+    color: var(--ink2);
+    padding: 10px 0 10px 22px;
+    text-indent: -22px;
+    border-bottom: 1px solid var(--rule);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .ref-list li:last-child { border-bottom: none; }
+  .ref-list li em { font-style: italic; }
+
+  /* ── CLOSING ── */
+  .closing-bar {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 52px 28px;
+  }
+
+  .closing-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .closing-text {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    margin-bottom: 10px;
+  }
+
+  .closing-next {
+    font-family: var(--playfair);
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--cream);
+    max-width: 480px;
+    line-height: 1.4;
+  }
+
+  .closing-next em { color: var(--gold); font-style: normal; }
+
+  .closing-num {
+    font-family: var(--playfair);
+    font-size: 6rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 520px) {
+    .stat-row { grid-template-columns: 1fr; }
+    .stat-cell { border-right: none; border-bottom: 1px solid var(--rule); }
+    .stat-cell:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="blog-name">Research Blog</div>
+    <div class="blog-sub">Pornpawee Khongthai &mdash; BI75MD</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="post-kicker"> Field of Study</div>
+    <h1>Three Disciplines,<br/>One Critical Problem</h1>
+    <p class="hero-deck">
+      An introduction to the field sitting at the intersection of healthcare administration, artificial intelligence, and cybersecurity — and why understanding all three together matters now more than ever.
+    </p>
+    <div class="byline">
+      <div class="byline-avatar">P</div>
+      <div class="byline-text">
+        <div class="byline-name">Pornpawee Khongthai</div>
+        <div class="byline-meta">PROM05 Research Project Management</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content-wrap">
+
+  <!-- ARTICLE -->
+  <article>
+
+    <h2 id="s1">Starting With a Simple Question</h2>
+
+    <p class="drop-cap reveal">Imagine you are a patient. You go to a hospital, receive treatment, and trust that your records — your diagnoses, your medications, your entire medical history are handled with care. Now imagine that, somewhere in the background, a software bot is reading your file, an AI is writing documents about you, and the whole process is running automatically, around the clock, with minimal human eyes watching. That is not a hypothetical. That is the present reality of modern healthcare administration.</p>
+
+    <p class="reveal">This blog is about what happens at that moment — when automation and healthcare data meet — and specifically about whether it is happening safely. To understand my research, you first need to understand the three fields it draws from: <strong>Healthcare Revenue Cycle Management</strong>, <strong>Artificial Intelligence and Robotic Process Automation</strong>, and <strong>Cybersecurity</strong>. None of these three disciplines alone tells the full story. It is their intersection that creates both the opportunity and the risk I am investigating.</p>
+
+    <div class="pull-quote reveal">
+      "The most dangerous vulnerabilities do not live inside any single discipline. They live in the gaps between them."
+    </div>
+
+    <!-- DOMAIN 1 -->
+    <h2 id="s2">Discipline One: Healthcare Revenue Cycle Management</h2>
+
+    <p class="reveal">Most people are familiar with the front end of healthcare which is seeing a doctor, getting a prescription, undergoing a procedure. Far fewer understand what happens behind the scenes once that appointment ends. A vast administrative machinery swings into motion, and at its centre is a process known as <strong>Revenue Cycle Management (RCM)</strong>.</p>
+
+    <p class="reveal">RCM encompasses every step between a patient receiving care and the healthcare provider being paid for it. It includes verifying patient insurance, coding diagnoses and procedures into standardised billing formats, submitting claims to insurers, tracking payments, and critically for my research handling the cases where insurers refuse to pay, known as <strong>claim denials</strong>.</p>
+
+    <h3>What Is a Claim Denial?</h3>
+
+    <p class="reveal">A denial occurs when an insurance company refuses to reimburse a provider for a service. This might happen because of a coding error, a question about medical necessity, missing prior authorisation, or dozens of other administrative reasons. When a denial is issued, the healthcare provider has a limited window to <strong>appeal</strong> to write a formal response, compile supporting clinical evidence, and argue their case to the insurer.</p>
+
+    <p class="reveal">This appeals process is labour-intensive, document-heavy, and time-sensitive. In a large healthcare organisation, thousands of denials may arrive every week. Managing them manually requires significant teams of trained staff, and delays translate directly into lost revenue. For context, the US healthcare system alone processes billions of claims annually, and denial rates at some organisations can reach 10–15% of all submitted claims.</p>
+
+    <div class="fact-box reveal">
+      <div class="fact-box-label">Why This Matters Financially</div>
+      <p>The financial stakes of denials management are enormous. Unresolved denials represent direct revenue loss for healthcare providers, while the administrative cost of appeals adds further burden. Organisations that fail to manage denials effectively risk significant financial instability — which is why automation has become so appealing.</p>
+    </div>
+
+    <p class="reveal">RCM is therefore not an optional back-office function, it is the financial backbone of every healthcare organisation. And it is now rapidly being automated.</p>
+
+    <!-- DOMAIN 2 -->
+    <h2 id="s3">Discipline Two: AI and Robotic Process Automation</h2>
+
+    <p class="reveal">The second field my research draws from is the world of <strong>Artificial Intelligence (AI)</strong> and <strong>Robotic Process Automation (RPA)</strong>. While these terms are sometimes used interchangeably in practice, they describe meaningfully different technologies.</p>
+
+    <div class="domain-cards reveal">
+      <div class="domain-card">
+        <div class="domain-icon">🤖</div>
+        <div>
+          <div class="domain-title">Robotic Process Automation (RPA)</div>
+          <p class="domain-body">Software "bots" that replicate repetitive human actions on a computer — clicking, copying, reading from one system and entering into another. RPA does not learn or make judgements; it follows a fixed script with great speed and consistency. In denials management, RPA bots are used to fetch patient records, retrieve denial notices from insurer portals, and move data between systems.</p>
+        </div>
+      </div>
+      <div class="domain-card">
+        <div class="domain-icon">🧠</div>
+        <div>
+          <div class="domain-title">Artificial Intelligence (AI)</div>
+          <p class="domain-body">Systems that can analyse data, recognise patterns, and generate outputs that require reasoning. In the context of healthcare denials, AI is used to read a denial reason code, cross-reference clinical documentation, and generate a written appeal letter tailored to the specific reason for refusal, a task that previously required a trained human to complete.</p>
+        </div>
+      </div>
+      <div class="domain-card">
+        <div class="domain-icon">⚡</div>
+        <div>
+          <div class="domain-title">Combined Automation Pipelines</div>
+          <p class="domain-body">Modern RCM automation typically chains RPA and AI together: bots collect the raw data, AI processes it and generates outputs, and bots then submit the result. This pipeline can handle in hours what used to take days but it also runs continuously, at scale, touching Protected Health Information at every step, with minimal human checkpoints.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="reveal">The operational benefits are well-documented. Organisations implementing AI-driven denials automation report turnaround times that are up to <strong>60% faster</strong>, higher appeal success rates due to more consistent and complete documentation, and the ability to redirect skilled staff away from repetitive data-gathering toward clinical and complex-case work.</p>
+
+    <p class="reveal">But every system that processes data creates a surface for attack. And an automated system processing thousands of patient records per day creates a very large surface indeed.</p>
+
+    <div class="stat-row reveal">
+      <div class="stat-cell">
+        <div class="stat-val teal">60%</div>
+        <div class="stat-desc">Faster appeals turnaround with AI automation</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-val gold">10–15%</div>
+        <div class="stat-desc">Typical claim denial rates at large providers</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-val red">88%</div>
+        <div class="stat-desc">Healthcare orgs experiencing a cyberattack in 2023</div>
+      </div>
+    </div>
+
+    <!-- DOMAIN 3 -->
+    <h2 id="s4">Discipline Three: Healthcare Cybersecurity</h2>
+
+    <p class="reveal">The third discipline is <strong>cybersecurity</strong> ,specifically, as it applies to healthcare settings. While cybersecurity is a broad field covering everything from personal device protection to national infrastructure defence, healthcare cybersecurity has a set of characteristics that make it distinctly challenging.</p>
+
+    <h3>Why Healthcare Is a High-Value Target</h3>
+
+    <p class="reveal">Healthcare data is among the most valuable data in existence. A stolen credit card can be cancelled; a stolen medical record cannot. It contains a person's name, date of birth, social security number, insurance details, medication history, and diagnoses as everything needed for identity theft, insurance fraud, and medical blackmail. On illicit markets, a complete medical record is estimated to be worth up to ten times the value of a credit card number.</p>
+
+    <p class="reveal">This extraordinary value makes healthcare a primary target for cybercriminals. The consequences of a healthcare data breach extend far beyond financial penalties. They include:</p>
+
+    <ul class="numbered-list reveal">
+      <li data-n="01"><span><strong>Patient harm</strong> — if medical records are altered or corrupted, clinical decisions can be based on false information, directly endangering patients.</span></li>
+      <li data-n="02"><span><strong>Regulatory penalties</strong> — healthcare organisations handling patient data are subject to HIPAA in the United States and GDPR for European-connected operations, both of which carry substantial fines for breaches. The average healthcare data breach cost exceeded $10 million in 2023.</span></li>
+      <li data-n="03"><span><strong>Operational disruption</strong> — ransomware attacks on hospitals have forced emergency diversions and delayed surgeries. Healthcare cannot simply go offline while a security incident is resolved.</span></li>
+      <li data-n="04"><span><strong>Loss of patient trust</strong> — patients who fear their medical information will be exposed may withhold sensitive health information from providers, compromising the quality of care they receive.</span></li>
+    </ul>
+
+    <h3>The Regulatory Landscape</h3>
+
+    <p class="reveal">Healthcare cybersecurity does not operate in a regulatory vacuum. In the United States, the <strong>Health Insurance Portability and Accountability Act (HIPAA)</strong> mandates specific administrative, physical, and technical safeguards for any system that handles Protected Health Information (PHI). Non-compliance carries fines ranging from $100 to $50,000 per individual violation, with annual caps reaching $1.9 million per category. For organisations with European operations or EU patient data, the <strong>General Data Protection Regulation (GDPR)</strong> adds further requirements around data minimisation, consent, and automated decision-making.</p>
+
+    <p class="reveal">These are not abstract rules. They represent legally enforceable standards that shape every design decision in any system that touches patient data and that including automated denials and appeals systems.</p>
+
+    <div class="intersection reveal">
+      <div class="intersection-title">The Core Challenge</div>
+      <p>Existing cybersecurity frameworks including NIST and ISO 27001, the two most widely adopted standards were designed for conventional IT systems. They provide excellent guidance on access control, encryption, and network security. What they do not address are the <em>AI-specific</em> attack vectors that emerge when machine learning models are deployed in healthcare settings: threats like data poisoning, adversarial inputs, model inversion, and automated large-scale exfiltration. This is the gap at the heart of my research.</p>
+    </div>
+
+    <!-- THE INTERSECTION -->
+    <h2 id="s5">Where the Three Fields Converge</h2>
+
+    <p class="reveal">My research sits precisely at the point where all three of these disciplines overlap. Healthcare RCM creates the <em>context</em> — a high-stakes, regulation-heavy administrative process handling sensitive patient data. AI and RPA create the <em>mechanism</em> — automated systems that dramatically accelerate processing while introducing new categories of vulnerability. Cybersecurity provides the <em>lens</em> — the frameworks, methodologies, and thinking tools needed to identify and address those vulnerabilities.</p>
+
+    <p class="reveal">What makes this intersection particularly interesting and underexplored is that each discipline has its own literature, its own community of practitioners, and its own set of tools. Cybersecurity professionals tend to focus on network intrusion, malware, and access control. AI researchers focus on model performance, bias, and explainability. Healthcare administrators focus on compliance, revenue recovery, and operational efficiency. Very few researchers occupy the space where all three converge.</p>
+
+    <p class="reveal">Yet that is precisely where the real-world risk lives. An AI bot running inside a healthcare organisation's network, accessing patient records around the clock, making automated decisions without human review — that is not a concern that belongs cleanly to any one of these three fields. It belongs to all of them simultaneously, and it requires a framework that addresses all three together.</p>
+
+    <div class="pull-quote reveal">
+      "AI automation in healthcare does not just move fast. It moves fast <em>with patient data</em> at a scale, and with a consistency, that no human team could match. That is precisely what makes a security failure so consequential."
+    </div>
+
+    <!-- LOOKING AHEAD -->
+    <h2 id="s6">What This Research Sets Out to Do</h2>
+
+    <p class="reveal">Understanding the three constituent fields of this research and why their convergence creates a challenge that none of them can address individually is the essential foundation for everything that follows in this blog.</p>
+
+    <p class="reveal">My research focuses on a specific, real-world instance of this convergence: the AI-driven denials and appeals automation system deployed by <strong>Omega Healthcare</strong>, one of the world's largest healthcare Revenue Cycle Management companies. Their system is well-documented in published case studies, provides a concrete and representative example of how automation is being deployed at scale in healthcare RCM, and offers an ideal context for examining the cybersecurity implications of this technology.</p>
+
+   
+    <!-- REFERENCES -->
+    <h2 id="s7" class="reveal">References</h2>
+
+    <ul class="ref-list reveal">
+      <li>Argaw, S.T., Troncoso-Pastoriza, J.R., Lacey, D., Florin, M.V., Calcavecchia, F., Anderson, D., Bucicoiu, M., Gadeyne, F., Sadeghi, A.R., Leene, A. and Wu, Y. (2020) 'Cybersecurity of hospitals: discussing the challenges and working towards mitigating the risks', <em>BMC Medical Informatics and Decision Making</em>, 20(1), pp. 1–10. Available at: https://doi.org/10.1186/s12911-020-01161-7 (Accessed: 10 March 2026).</li>
+      <li>European Union (2016) <em>General Data Protection Regulation (GDPR)</em>. Available at: https://gdpr-info.eu/ (Accessed: 10 March 2026).</li>
+      <li>HIMSS (2023) <em>2023 HIMSS Healthcare Cybersecurity Survey</em>. Available at: https://www.himss.org/resources/2023-himss-healthcare-cybersecurity-survey (Accessed: 10 March 2026).</li>
+      <li>Kruse, C.S., Frederick, B., Jacobson, T. and Monticone, D.K. (2017) 'Cybersecurity in healthcare: A systematic review of modern threats and trends', <em>Technology and Health Care</em>, 25(1), pp. 1–10. Available at: https://doi.org/10.3233/THC-161263 (Accessed: 10 March 2026).</li>
+      <li>Omega Healthcare (2025) <em>Improved and Streamlined Denials and Appeals Processes: Case Study</em>. Available at: https://www.omegahms.com/case-studies/denials-appeals (Accessed: 10 March 2026).</li>
+      <li>Qayyum, A., Qadir, J., Bilal, M. and Al-Fuqaha, A. (2021) 'Secure and robust machine learning for healthcare: A survey', <em>IEEE Reviews in Biomedical Engineering</em>, 14, pp. 156–180. Available at: https://doi.org/10.1109/RBME.2020.3013489 (Accessed: 10 March 2026).</li>
+      <li>Shostack, A. (2014) <em>Threat Modeling: Designing for Security</em>. Indianapolis: John Wiley &amp; Sons.</li>
+      <li>U.S. Department of Health and Human Services (2013) <em>HIPAA Security Rule</em>. Available at: https://www.hhs.gov/hipaa/for-professionals/security/index.html (Accessed: 10 March 2026).</li>
+    </ul>
+
+  </article>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <div class="sidebar-label">In This Post</div>
+      <ul class="toc">
+        <li onclick="document.getElementById('s1').scrollIntoView({behavior:'smooth'})">
+          <span class="toc-num">01</span> Starting With a Simple Question
+        </li>
+        <li onclick="document.getElementById('s2').scrollIntoView({behavior:'smooth'})">
+          <span class="toc-num">02</span> Healthcare Revenue Cycle Management
+        </li>
+        <li onclick="document.getElementById('s3').scrollIntoView({behavior:'smooth'})">
+          <span class="toc-num">03</span> AI and Robotic Process Automation
+        </li>
+        <li onclick="document.getElementById('s4').scrollIntoView({behavior:'smooth'})">
+          <span class="toc-num">04</span> Healthcare Cybersecurity
+        </li>
+        <li onclick="document.getElementById('s5').scrollIntoView({behavior:'smooth'})">
+          <span class="toc-num">05</span> Where the Fields Converge
+        </li>
+        <li onclick="document.getElementById('s6').scrollIntoView({behavior:'smooth'})">
+          <span class="toc-num">06</span> What This Research Does
+        </li>
+        <li onclick="document.getElementById('s7').scrollIntoView({behavior:'smooth'})">
+          <span class="toc-num">07</span> References
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-label">Key Terms</div>
+      <div class="key-term">
+        <strong>RCM</strong>
+        Revenue Cycle Management — the administrative process by which healthcare providers bill and collect payment for services.
+      </div>
+      <div class="key-term">
+        <strong>PHI</strong>
+        Protected Health Information — any data that can identify a patient and relates to their health condition, care, or payment.
+      </div>
+      <div class="key-term">
+        <strong>RPA</strong>
+        Robotic Process Automation — rule-based bots that automate repetitive digital tasks.
+      </div>
+      <div class="key-term">
+        <strong>HIPAA</strong>
+        US federal law mandating security and privacy protections for health information.
+      </div>
+      <div class="key-term">
+        <strong>STRIDE</strong>
+        A threat modelling framework examining six attack categories: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege.
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-label">Research Focus</div>
+      <h4>Omega Healthcare Denials & Appeals Automation</h4>
+      <p>A published case study of real-world AI deployment in healthcare RCM — the primary context for this research investigation.</p>
+    </div>
+
+  </aside>
+</div>
+
+<!-- CLOSING BAR -->
+<div class="closing-bar">
+  <div class="closing-inner">
+    <div>
+      <div class="closing-text">Coming Up — Post No. 2</div>
+      <div class="closing-next">Inside the Threat Landscape: <em>AI Vulnerabilities</em> in Healthcare Automation</div>
+    </div>
+    <div class="closing-num">02</div>
+  </div>
+</div>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>

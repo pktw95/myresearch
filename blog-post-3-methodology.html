@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Post 3 — Research Evaluation Methodology | PROM05 Research Blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@500;600;700;800&family=Inconsolata:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --parchment: #fdf8f1;
+  --white:     #ffffff;
+  --ink:       #1c1916;
+  --ink2:      #3a3530;
+  --muted:     #8c8479;
+  --rule:      #e8e0d4;
+  --amber:     #c8820a;
+  --amber-l:   #fef4e0;
+  --amber-m:   #f5d990;
+  --teal:      #0d7c72;
+  --teal-l:    #e8f7f5;
+  --red:       #b83232;
+  --red-l:     #fdf0f0;
+  --cg:        'Cormorant Garamond', Georgia, serif;
+  --bar:       'Barlow', sans-serif;
+  --bc:        'Barlow Condensed', sans-serif;
+  --mono:      'Inconsolata', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--parchment);
+  color: var(--ink2);
+  font-family: var(--bar);
+  font-size: 17px;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--ink);
+  color: rgba(255,255,255,0.5);
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+.topbar-brand { color: rgba(255,255,255,0.85); font-weight: 500; }
+.topbar-right { display: flex; gap: 24px; align-items: center; }
+.topbar-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+/* ── HERO ── */
+.hero {
+  background: var(--ink);
+  padding: 0 0 0 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: 420px;
+}
+
+.hero-left {
+  padding: 64px 52px 64px 36px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Blueprint grid on hero-left */
+.hero-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(200,130,10,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,130,10,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.post-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.1s forwards;
+  position: relative;
+}
+.post-label::before { content: '►'; font-size: 8px; }
+
+.hero h1 {
+  font-family: var(--bc);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.2s forwards;
+  position: relative;
+}
+
+.hero h1 em {
+  display: block;
+  font-style: normal;
+  color: var(--amber);
+  font-size: 0.65em;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.hero-desc {
+  font-family: var(--bar);
+  font-weight: 300;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.55);
+  max-width: 500px;
+  line-height: 1.75;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.3s forwards;
+  position: relative;
+}
+
+.hero-meta {
+  margin-top: 36px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.4s forwards;
+  position: relative;
+}
+
+.hero-chip {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 3px;
+  color: rgba(255,255,255,0.4);
+}
+
+/* Phase pipeline in hero-right */
+.hero-right {
+  background: rgba(255,255,255,0.03);
+  border-left: 1px solid rgba(255,255,255,0.08);
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+.pipeline-title {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 24px;
+}
+
+.pipeline-phase {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  position: relative;
+  padding-bottom: 8px;
+  opacity: 0;
+  animation: fadeUp 0.5s forwards;
+}
+.pipeline-phase:nth-child(2) { animation-delay: 0.35s; }
+.pipeline-phase:nth-child(3) { animation-delay: 0.45s; }
+.pipeline-phase:nth-child(4) { animation-delay: 0.55s; }
+.pipeline-phase:nth-child(5) { animation-delay: 0.65s; }
+
+.phase-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.phase-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--bc);
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.phase-connector {
+  width: 1px;
+  height: 36px;
+  background: rgba(200,130,10,0.3);
+  margin: 4px 0;
+}
+
+.phase-body { padding-top: 4px; padding-bottom: 20px; }
+
+.phase-num-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 3px;
+}
+
+.phase-name {
+  font-family: var(--bc);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.phase-output {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.35);
+  font-weight: 300;
+  margin-top: 2px;
+}
+
+/* ── MAIN LAYOUT ── */
+.page-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 36px 100px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .page-wrap { grid-template-columns: 1fr; gap: 32px; }
+  .sticky-nav { display: none; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+}
+
+/* ── STICKY LEFT NAV ── */
+.sticky-nav {
+  position: sticky;
+  top: 24px;
+}
+
+.nav-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.nav-item {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+  font-family: var(--bar);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--muted);
+  transition: color 0.2s;
+  line-height: 1.35;
+  align-items: flex-start;
+}
+
+.nav-item:hover { color: var(--amber); }
+.nav-item.active { color: var(--ink); font-weight: 500; }
+.nav-item:last-child { border-bottom: none; }
+
+.nav-n {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--amber);
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ── ARTICLE ── */
+article h2 {
+  font-family: var(--bc);
+  font-size: 1.55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  margin: 56px 0 20px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+article h2:first-child { margin-top: 0; }
+
+article h2 .sec-n {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--amber);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  padding-top: 2px;
+}
+
+article h3 {
+  font-family: var(--bc);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  margin: 36px 0 12px;
+}
+
+article p {
+  margin-bottom: 22px;
+  color: var(--ink2);
+  font-weight: 300;
+  line-height: 1.82;
+}
+
+article p strong { font-weight: 600; color: var(--ink); }
+
+.lead {
+  font-family: var(--cg);
+  font-size: 1.2rem;
+  color: var(--ink);
+  font-weight: 400;
+  line-height: 1.8;
+  border-left: 3px solid var(--amber);
+  padding-left: 22px;
+  margin-bottom: 36px !important;
+}
+
+/* ── PHASE BLOCKS ── */
+.phase-block {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 36px 0;
+}
+
+.phase-block-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--parchment);
+}
+
+.pb-num {
+  font-family: var(--bc);
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--amber);
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.pb-title {
+  font-family: var(--bc);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.pb-subtitle {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.pb-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.pb-badge.complete { background: var(--teal-l); color: var(--teal); border: 1px solid #9ee0d8; }
+.pb-badge.active   { background: var(--amber-l); color: var(--amber); border: 1px solid var(--amber-m); }
+
+.phase-block-body {
+  padding: 24px 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.pb-section-title {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.pb-body p {
+  font-size: 0.88rem;
+  color: var(--ink2);
+  margin-bottom: 10px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.output-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  padding: 5px 10px;
+  border-radius: 3px;
+  margin: 3px 3px 3px 0;
+  border: 1px solid;
+}
+
+.output-pill.doc  { background: var(--amber-l); color: var(--amber);  border-color: var(--amber-m); }
+.output-pill.tool { background: var(--teal-l);  color: var(--teal);   border-color: #9ee0d8; }
+.output-pill.data { background: #f0eeff;         color: #5a3fbf;       border-color: #c4b8f8; }
+
+/* ── SCORING MATRIX ── */
+.matrix-wrap {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  margin: 32px 0;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.matrix-header {
+  background: var(--ink);
+  color: rgba(255,255,255,0.6);
+  padding: 12px 20px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.matrix-grid {
+  display: grid;
+  grid-template-columns: 130px repeat(4, 1fr);
+  font-size: 0.8rem;
+}
+
+.matrix-cell {
+  padding: 11px 14px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+  font-family: var(--bar);
+  font-weight: 400;
+  color: var(--ink2);
+}
+
+.matrix-cell:last-child { border-right: none; }
+
+.matrix-cell.head {
+  font-family: var(--bc);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--parchment);
+  color: var(--ink);
+}
+
+.matrix-cell.row-head {
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--parchment);
+  font-size: 0.78rem;
+}
+
+.risk-low    { background: #f0fdf5; color: #166534; font-weight: 600; }
+.risk-med    { background: #fffbeb; color: #92400e; font-weight: 600; }
+.risk-high   { background: #fef2f2; color: #991b1b; font-weight: 600; }
+.risk-crit   { background: #7f1d1d; color: #ffffff; font-weight: 700; }
+
+/* ── VALIDATION TABLE ── */
+.val-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 28px 0;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: 0.86rem;
+}
+
+.val-table thead { background: var(--ink); color: #fff; }
+.val-table th {
+  font-family: var(--bc);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.val-table td {
+  padding: 11px 16px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink2);
+  vertical-align: top;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.val-table tr:hover td { background: var(--amber-l); }
+
+.check { color: var(--teal); font-weight: 700; }
+.cross { color: var(--red); font-weight: 700; }
+
+/* ── CALLOUT ── */
+.callout {
+  border-radius: 4px;
+  padding: 22px 26px;
+  margin: 32px 0;
+  border-left: 3px solid;
+}
+
+.callout.amber { background: var(--amber-l); border-color: var(--amber); }
+.callout.teal  { background: var(--teal-l);  border-color: var(--teal); }
+.callout.red   { background: var(--red-l);   border-color: var(--red); }
+
+.callout-title {
+  font-family: var(--bc);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.callout.amber .callout-title { color: var(--amber); }
+.callout.teal  .callout-title { color: var(--teal); }
+.callout.red   .callout-title { color: var(--red); }
+
+.callout p { font-size: 0.9rem; color: var(--ink2); margin-bottom: 0; font-weight: 300; }
+
+/* ── PULL QUOTE ── */
+.pq {
+  margin: 44px 0;
+}
+
+.pq-inner {
+  font-family: var(--cg);
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.5;
+  padding: 28px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ── FLOW CHAIN ── */
+.flow-chain {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 32px 0;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.flow-item {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--rule);
+  transition: background 0.2s;
+}
+
+.flow-item:last-child { border-bottom: none; }
+.flow-item:hover { background: var(--parchment); }
+
+.flow-num {
+  font-family: var(--bc);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--rule);
+  text-align: center;
+}
+
+.flow-name {
+  font-family: var(--bar);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.flow-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 300;
+  margin-top: 3px;
+}
+
+.flow-arrow {
+  font-size: 1.1rem;
+  color: var(--amber);
+}
+
+.flow-arrow.final { color: var(--teal); }
+
+/* ── REFERENCE LIST ── */
+.ref-list {
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ref-list li {
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 300;
+  line-height: 1.65;
+  padding-left: 20px;
+  text-indent: -20px;
+}
+
+.ref-list li:last-child { border-bottom: none; }
+
+/* ── FOOTER ── */
+.post-footer {
+  background: var(--ink);
+  padding: 56px 36px;
+}
+
+.pf-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.pf-label {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 10px;
+}
+
+.pf-next {
+  font-family: var(--bc);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.pf-next em { color: var(--amber); font-style: normal; }
+
+.pf-num {
+  font-family: var(--bc);
+  font-size: 6rem;
+  font-weight: 800;
+  color: rgba(255,255,255,0.05);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.r {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.r.in { opacity: 1; transform: none; }
+
+@media (max-width: 600px) {
+  .phase-block-body { grid-template-columns: 1fr; }
+  .matrix-grid { grid-template-columns: 100px repeat(4, 1fr); font-size: 0.7rem; }
+  .flow-item { grid-template-columns: 36px 1fr; }
+  .flow-arrow { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-brand">Pornpawee Khongthai - BI75MD</div>
+  <div class="topbar-right">
+    <div class="topbar-dot"></div>
+    <span>EVALUATION METHODOLOGY</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="post-label">Research Methodology & Evaluation</div>
+      <h1>
+        <em>How I Will Know</em>
+        When the Research<br/>Has Worked
+      </h1>
+      <p class="hero-desc">
+        A detailed account of the four-phase evaluation methodology — the tools, techniques, scoring frameworks, and validation strategies that will determine whether this research achieves its aims.
+      </p>
+      <div class="hero-meta">
+        <span class="hero-chip">STRIDE</span>
+        <span class="hero-chip">Mixed Methods</span>
+        <span class="hero-chip">Risk Quantification</span>
+        <span class="hero-chip">HIPAA Compliance</span>
+        <span class="hero-chip">Framework Validation</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="pipeline-title">Research Pipeline Overview</div>
+
+      <div class="pipeline-phase">
+        <div class="phase-line">
+          <div class="phase-circle">1</div>
+          <div class="phase-connector"></div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-num-label">Phase 01</div>
+          <div class="phase-name">System Analysis</div>
+          <div class="phase-output">→ DFDs + Workflow Maps</div>
+        </div>
+      </div>
+
+      <div class="pipeline-phase">
+        <div class="phase-line">
+          <div class="phase-circle">2</div>
+          <div class="phase-connector"></div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-num-label">Phase 02</div>
+          <div class="phase-name">STRIDE Threat Modelling</div>
+          <div class="phase-output">→ Threat Register (Threat Dragon)</div>
+        </div>
+      </div>
+
+      <div class="pipeline-phase">
+        <div class="phase-line">
+          <div class="phase-circle">3</div>
+          <div class="phase-connector"></div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-num-label">Phase 03</div>
+          <div class="phase-name">Risk Quantification</div>
+          <div class="phase-output">→ Scored Risk Matrix</div>
+        </div>
+      </div>
+
+      <div class="pipeline-phase">
+        <div class="phase-line">
+          <div class="phase-circle">4</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-num-label">Phase 04</div>
+          <div class="phase-name">Framework Development</div>
+          <div class="phase-output">→ AI Security Eval. Framework</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE WRAP -->
+<div class="page-wrap">
+
+  <!-- LEFT NAV -->
+  <nav class="sticky-nav">
+    <div class="nav-label">Contents</div>
+    <div class="nav-item" onclick="document.getElementById('s1').scrollIntoView({behavior:'smooth'})"><span class="nav-n">01</span>Why Evaluation Methodology Matters</div>
+    <div class="nav-item" onclick="document.getElementById('s2').scrollIntoView({behavior:'smooth'})"><span class="nav-n">02</span>Research Design: Mixed Methods</div>
+    <div class="nav-item" onclick="document.getElementById('s3').scrollIntoView({behavior:'smooth'})"><span class="nav-n">03</span>Phase 1: System Analysis</div>
+    <div class="nav-item" onclick="document.getElementById('s4').scrollIntoView({behavior:'smooth'})"><span class="nav-n">04</span>Phase 2: STRIDE Modelling</div>
+    <div class="nav-item" onclick="document.getElementById('s5').scrollIntoView({behavior:'smooth'})"><span class="nav-n">05</span>Phase 3: Risk Quantification</div>
+    <div class="nav-item" onclick="document.getElementById('s6').scrollIntoView({behavior:'smooth'})"><span class="nav-n">06</span>Phase 4: Framework & Validation</div>
+    <div class="nav-item" onclick="document.getElementById('s7').scrollIntoView({behavior:'smooth'})"><span class="nav-n">07</span>How the Phases Chain Together</div>
+    <div class="nav-item" onclick="document.getElementById('s8').scrollIntoView({behavior:'smooth'})"><span class="nav-n">08</span>Limitations & Mitigations</div>
+    <div class="nav-item" onclick="document.getElementById('s9').scrollIntoView({behavior:'smooth'})"><span class="nav-n">09</span>References</div>
+  </nav>
+
+  <!-- ARTICLE -->
+  <article>
+
+    <!-- S1 -->
+    <h2 id="s1"><span class="sec-n">01</span> Why Evaluation Methodology Matters</h2>
+
+    <p class="lead r">A research project without a clear evaluation methodology is not research — it is opinion. This post lays out, explicitly and in detail, how I will know whether my research has succeeded: what I will measure, how I will measure it, and what standards I will apply to judge the results.</p>
+
+    <p class="r">The previous posts in this blog established the <em>what</em> of my research — the field of study, the case study organisation, the core research questions, and the primary analytical tool. This post addresses the <em>how</em>: the systematic approach to generating, assessing, and validating findings that transforms a set of security concerns into a rigorous, academically defensible framework.</p>
+
+    <p class="r">This matters especially in cybersecurity research, where the temptation to rely on expert intuition rather than systematic method is ever-present. The very nature of threat modelling — which requires researchers to think like attackers and imagine failure scenarios — demands a structured methodology to prevent confirmation bias, ensure completeness, and produce outputs that others can replicate and critique. As Shostack (2014) argues, the primary value of threat modelling is not the threats it identifies but the structured thinking process that prevents important threats from being overlooked.</p>
+
+    <!-- S2 -->
+    <h2 id="s2"><span class="sec-n">02</span> Research Design: A Mixed-Methods Evaluation Approach</h2>
+
+    <p class="r">My research adopts an <strong>evaluation research design</strong> using a mixed-methods approach — combining qualitative and quantitative techniques to achieve a more complete picture than either alone could provide. This design choice is grounded in the work of Creswell and Creswell (2018), who argue that mixed methods are particularly appropriate when research questions are complex and multi-dimensional, as is the case here.</p>
+
+    <p class="r">The <strong>qualitative dimension</strong> involves deep engagement with the structure, logic, and architecture of Omega Healthcare's automation system — understanding how data flows, where trust boundaries lie, and what threats are plausible in this specific operational context. This cannot be reduced to numbers without losing essential meaning.</p>
+
+    <p class="r">The <strong>quantitative dimension</strong> translates qualitative threat assessments into scored, comparable risk ratings using a Likelihood × Impact matrix. This enables prioritisation — telling practitioners not just what threats exist, but which deserve the most urgent attention given limited organisational resources.</p>
+
+    <div class="callout amber r">
+      <div class="callout-title">Research Aim Restated</div>
+      <p>To evaluate cybersecurity and data protection risks introduced by AI-driven automation in healthcare denials and appeals processing, and develop a comprehensive security evaluation framework enabling systematic risk assessment and mitigation — with recommendations aligned to HIPAA Security Rule requirements.</p>
+    </div>
+
+    <p class="r">Evaluation research is appropriate here because the system under study — Omega Healthcare's AI automation — already exists and is operational. The research is not designing a new system; it is systematically assessing the security properties of an existing one. Robson and McCartan (2016) identify this as a core condition for evaluation research design, and it shapes every methodological choice that follows.</p>
+
+    <!-- S3 -->
+    <h2 id="s3"><span class="sec-n">03</span> Phase 1: System Analysis and Documentation</h2>
+
+    <div class="phase-block r">
+      <div class="phase-block-header">
+        <div class="pb-num">01</div>
+        <div>
+          <div class="pb-title">System Analysis & Documentation</div>
+          <div class="pb-subtitle">Mapping the attack surface before evaluating it</div>
+        </div>
+        <div class="pb-badge active">Foundation Phase</div>
+      </div>
+      <div class="phase-block-body">
+        <div class="pb-body">
+          <div class="pb-section-title">What This Phase Does</div>
+          <p>Phase 1 constructs a rigorous, documented understanding of the Omega Healthcare automation system based on publicly available case study documentation. The goal is to produce artefacts that make the system's structure visible, so that threats can be systematically identified in Phase 2.</p>
+          <p>This involves creating detailed <strong>workflow diagrams</strong> mapping the complete denials and appeals process from initial denial receipt through appeal submission, and <strong>Data Flow Diagrams (DFDs)</strong> showing how Protected Health Information moves between system components, which entities send and receive it, and where trust boundaries exist.</p>
+        </div>
+        <div class="pb-body">
+          <div class="pb-section-title">Outputs & Success Criteria</div>
+          <p>This phase is complete when its outputs are sufficiently detailed to support STRIDE analysis. The success criterion is that every PHI data flow is traceable — that no step in the automation process is undocumented.</p>
+          <div style="margin-top:14px">
+            <span class="output-pill doc">📄 Workflow Diagram</span>
+            <span class="output-pill doc">📄 DFD Level 0 (Context)</span>
+            <span class="output-pill doc">📄 DFD Level 1 (System)</span>
+            <span class="output-pill tool">🔧 Lucidchart / draw.io</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="r">The quality of this phase directly determines the quality of everything that follows. A DFD that misses a data flow will produce a threat model with a corresponding gap. For this reason, Phase 1 outputs are validated by cross-referencing against multiple sections of Omega Healthcare's published documentation, ensuring that the model captures all described system interactions, not just the most prominent ones.</p>
+
+    <!-- S4 -->
+    <h2 id="s4"><span class="sec-n">04</span> Phase 2: Threat Identification Through STRIDE Modelling</h2>
+
+    <div class="phase-block r">
+      <div class="phase-block-header">
+        <div class="pb-num">02</div>
+        <div>
+          <div class="pb-title">STRIDE Threat Identification</div>
+          <div class="pb-subtitle">Systematic threat enumeration using OWASP Threat Dragon</div>
+        </div>
+        <div class="pb-badge active">Core Analytical Phase</div>
+      </div>
+      <div class="phase-block-body">
+        <div class="pb-body">
+          <div class="pb-section-title">What This Phase Does</div>
+          <p>Phase 2 applies the STRIDE framework — Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege — to each component identified in Phase 1. For every process, data store, external entity, and data flow in the DFD, all six STRIDE categories are systematically evaluated.</p>
+          <p>STRIDE is executed within <strong>OWASP Threat Dragon</strong>, which enforces a structured, component-by-component analysis and produces an exportable threat register. This phase also incorporates AI-specific threats not captured in standard STRIDE — including model poisoning, adversarial inputs, and membership inference attacks — documented as extensions within Threat Dragon's custom fields.</p>
+        </div>
+        <div class="pb-body">
+          <div class="pb-section-title">Outputs & Success Criteria</div>
+          <p>This phase is complete when every DFD component has been evaluated against all six STRIDE categories, plus applicable AI-specific extensions. Success is measured by <strong>coverage completeness</strong>: no component and no category may be marked "not evaluated."</p>
+          <div style="margin-top:14px">
+            <span class="output-pill tool">🐉 Threat Dragon Model (.json)</span>
+            <span class="output-pill doc">📄 Threat Register (PDF)</span>
+            <span class="output-pill data">∑ Per-threat severity ratings</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="r">The justification for STRIDE as the chosen framework, rather than PASTA, LINDDUN, or OCTAVE, rests on three considerations. First, STRIDE aligns directly with HIPAA's dual concern for <em>security</em> (preventing unauthorised access) and <em>privacy</em> (protecting patient data specifically) — a coverage that more technically oriented frameworks do not match. Second, STRIDE is natively implemented in Threat Dragon, enabling structured, documented, reproducible analysis. Third, STRIDE is extensively documented in the academic literature (Shostack, 2014), ensuring findings are interpretable and credible to practitioners and reviewers alike.</p>
+
+    <div class="callout teal r">
+      <div class="callout-title">Methodological Extension: AI-Specific Threats</div>
+      <p>Standard STRIDE was designed for conventional software systems. For AI-automated systems, three additional threat categories are incorporated as extensions: <strong>Training-Time Attacks</strong> (data poisoning, model corruption), <strong>Inference-Time Attacks</strong> (adversarial inputs designed to manipulate AI outputs), and <strong>Privacy Exploitation</strong> (model inversion and membership inference attacks that extract PHI from deployed models). These extensions are mapped to the most applicable STRIDE parent category and documented as such in the threat register (Qayyum et al., 2021).</p>
+    </div>
+
+    <!-- S5 -->
+    <h2 id="s5"><span class="sec-n">05</span> Phase 3: Risk Assessment and Quantification</h2>
+
+    <div class="phase-block r">
+      <div class="phase-block-header">
+        <div class="pb-num">03</div>
+        <div>
+          <div class="pb-title">Risk Quantification</div>
+          <div class="pb-subtitle">Transforming qualitative threats into prioritised risk scores</div>
+        </div>
+        <div class="pb-badge active">Quantitative Phase</div>
+      </div>
+      <div class="phase-block-body">
+        <div class="pb-body">
+          <div class="pb-section-title">What This Phase Does</div>
+          <p>Phase 3 applies a scoring matrix to each identified threat, producing a numerical risk score that enables direct comparison and prioritisation across the full threat landscape. The formula is straightforward but deliberately designed:</p>
+          <p style="font-family:var(--mono); font-size:0.95rem; color:var(--amber); background:var(--amber-l); padding:10px 14px; border-radius:3px; margin:14px 0;">
+            Risk Score = Likelihood (1–5) × Impact (1–5)
+          </p>
+          <p>Impact is assessed across four dimensions — Confidentiality, Integrity, Availability, and HIPAA Compliance Impact — with the highest dimension score used as the overall Impact value, reflecting the regulatory reality that a compliance impact may outweigh a purely technical one.</p>
+        </div>
+        <div class="pb-body">
+          <div class="pb-section-title">Outputs & Success Criteria</div>
+          <p>A completed risk scoring matrix covering all identified threats, with each score supported by documented rationale. Success is measured by <strong>score consistency</strong>: threats of similar type and exposure should receive similar scores. Where anomalies exist, the scoring rationale must be explicit.</p>
+          <div style="margin-top:14px">
+            <span class="output-pill data">∑ Risk Scoring Matrix (.xlsx)</span>
+            <span class="output-pill data">∑ Priority Heat Map</span>
+            <span class="output-pill doc">📄 Scoring Rationale Log</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>The Risk Scoring Matrix — Structure</h3>
+
+    <p class="r">The matrix maps Likelihood against the four-dimensional Impact assessment. Scores range from 1 (negligible) to 25 (critical), with thresholds at 15+ for High and 20+ for Critical, reflecting healthcare sector exposure levels documented in HIMSS (2023) breach analysis data.</p>
+
+    <div class="matrix-wrap r">
+      <div class="matrix-header">Risk Score Matrix — Likelihood × Impact (Healthcare-Calibrated Thresholds)</div>
+      <div class="matrix-grid">
+        <div class="matrix-cell head">Likelihood →<br/>Impact ↓</div>
+        <div class="matrix-cell head">1 Rare</div>
+        <div class="matrix-cell head">2 Unlikely</div>
+        <div class="matrix-cell head">3 Possible</div>
+        <div class="matrix-cell head">4 Likely</div>
+        <div class="matrix-cell head">5 Almost Certain</div>
+
+        <div class="matrix-cell row-head">1 Negligible</div>
+        <div class="matrix-cell risk-low">1</div>
+        <div class="matrix-cell risk-low">2</div>
+        <div class="matrix-cell risk-low">3</div>
+        <div class="matrix-cell risk-low">4</div>
+        <div class="matrix-cell risk-med">5</div>
+
+        <div class="matrix-cell row-head">2 Minor</div>
+        <div class="matrix-cell risk-low">2</div>
+        <div class="matrix-cell risk-low">4</div>
+        <div class="matrix-cell risk-med">6</div>
+        <div class="matrix-cell risk-med">8</div>
+        <div class="matrix-cell risk-med">10</div>
+
+        <div class="matrix-cell row-head">3 Moderate</div>
+        <div class="matrix-cell risk-low">3</div>
+        <div class="matrix-cell risk-med">6</div>
+        <div class="matrix-cell risk-med">9</div>
+        <div class="matrix-cell risk-high">12</div>
+        <div class="matrix-cell risk-high">15</div>
+
+        <div class="matrix-cell row-head">4 Major</div>
+        <div class="matrix-cell risk-med">4</div>
+        <div class="matrix-cell risk-med">8</div>
+        <div class="matrix-cell risk-high">12</div>
+        <div class="matrix-cell risk-high">16</div>
+        <div class="matrix-cell risk-crit">20</div>
+
+        <div class="matrix-cell row-head">5 Critical</div>
+        <div class="matrix-cell risk-med">5</div>
+        <div class="matrix-cell risk-high">10</div>
+        <div class="matrix-cell risk-high">15</div>
+        <div class="matrix-cell risk-crit">20</div>
+        <div class="matrix-cell risk-crit">25</div>
+      </div>
+    </div>
+
+    <p class="r">Likelihood scores are informed by published healthcare sector breach data (HIMSS, 2023), CISA threat intelligence advisories, and the academic literature on AI system vulnerabilities (Almalawi et al., 2023). Where published benchmarks are unavailable, likelihood is assessed conservatively — scored higher rather than lower — to reflect the precautionary principle appropriate in a HIPAA-regulated environment handling patient data.</p>
+
+    <!-- S6 -->
+    <h2 id="s6"><span class="sec-n">06</span> Phase 4: Framework Development and Validation</h2>
+
+    <div class="phase-block r">
+      <div class="phase-block-header">
+        <div class="pb-num">04</div>
+        <div>
+          <div class="pb-title">Framework Development & Validation</div>
+          <div class="pb-subtitle">Synthesising findings into a reusable, validated evaluation tool</div>
+        </div>
+        <div class="pb-badge complete">Primary Deliverable</div>
+      </div>
+      <div class="phase-block-body">
+        <div class="pb-body">
+          <div class="pb-section-title">What This Phase Does</div>
+          <p>Phase 4 integrates the outputs of the three preceding phases — the system documentation, the threat register, and the risk scoring matrix — into a unified <strong>AI Automation Security Evaluation Framework</strong>. This framework is the primary research deliverable: a structured, reusable tool that healthcare organisations can apply to their own AI automation implementations.</p>
+          <p>Each identified threat is mapped to one or more <strong>HIPAA Security Rule requirements</strong>, and a specific mitigation recommendation is provided for each mapping. Mitigations are graded by implementation complexity (low / medium / high) to support resource-constrained organisations.</p>
+        </div>
+        <div class="pb-body">
+          <div class="pb-section-title">Outputs & Validation Strategy</div>
+          <p>The framework is validated in two ways: <strong>internal consistency</strong> (every threat in the register maps to at least one HIPAA control) and <strong>external benchmarking</strong> (framework recommendations are compared against documented real-world healthcare breach case studies to test whether applying the framework would have identified the vulnerabilities exploited in known incidents).</p>
+          <div style="margin-top:14px">
+            <span class="output-pill doc">📄 AI Security Evaluation Framework</span>
+            <span class="output-pill doc">📄 HIPAA Control Mapping Table</span>
+            <span class="output-pill data">∑ Validation Benchmark Report</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Validation: How Will I Know the Framework Is Sound?</h3>
+
+    <p class="r">Validation is the step that elevates a structured analysis into a credible research contribution. Three validation methods are used, in combination:</p>
+
+    <div class="val-table r" style="overflow-x:auto">
+    <table class="val-table">
+      <thead>
+        <tr>
+          <th>Validation Method</th>
+          <th>What It Tests</th>
+          <th>Source of Evidence</th>
+          <th>Success Criterion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Internal Consistency Check</strong></td>
+          <td>Every identified threat maps to a HIPAA control; no threat is left without mitigation guidance</td>
+          <td>Cross-reference of threat register against HHS HIPAA Security Rule (2013)</td>
+          <td><span class="check">✓</span> 100% threat coverage in HIPAA mapping</td>
+        </tr>
+        <tr>
+          <td><strong>External Benchmarking</strong></td>
+          <td>Framework would have identified vulnerabilities exploited in known real-world healthcare breaches</td>
+          <td>Published breach analysis reports (HIMSS, 2023; HHS Office for Civil Rights enforcement actions)</td>
+          <td><span class="check">✓</span> ≥80% of documented exploit vectors captured by framework</td>
+        </tr>
+        <tr>
+          <td><strong>Literature Alignment</strong></td>
+          <td>Identified threats align with peer-reviewed AI security research</td>
+          <td>Qayyum et al. (2021); Almalawi et al. (2023); Argaw et al. (2020)</td>
+          <td><span class="check">✓</span> All identified AI-specific threats corroborated in literature</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <!-- S7 -->
+    <h2 id="s7"><span class="sec-n">07</span> How the Phases Chain Together</h2>
+
+    <p class="r">The four phases are not independent activities. Each phase's output is the direct input to the next, creating a chain of evidence from raw system documentation through to validated framework recommendations. This chaining is what gives the methodology its rigour — every claim in the final framework is traceable back to a documented source.</p>
+
+    <div class="flow-chain r">
+      <div class="flow-item">
+        <div class="flow-num">1</div>
+        <div>
+          <div class="flow-name">DFDs & Workflow Diagrams</div>
+          <div class="flow-desc">Produced in Phase 1 from Omega Healthcare case study documentation. These diagrams define the scope of the STRIDE analysis: what is in the model, what is out, and where every PHI data flow runs.</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">2</div>
+        <div>
+          <div class="flow-name">Threat Register</div>
+          <div class="flow-desc">Generated in Phase 2 by applying STRIDE to every DFD component in Threat Dragon. Each threat entry references the specific DFD element it targets, maintaining traceability to Phase 1.</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">3</div>
+        <div>
+          <div class="flow-name">Risk Scoring Matrix</div>
+          <div class="flow-desc">Built in Phase 3 by scoring every threat from the Phase 2 register against the Likelihood × Impact rubric. The scored matrix produces a priority-ranked threat list, from Critical down to Low.</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">4</div>
+        <div>
+          <div class="flow-name">AI Automation Security Evaluation Framework</div>
+          <div class="flow-desc">The Phase 4 framework takes the priority-ranked threats from Phase 3, maps each to HIPAA controls, and attaches graded mitigation guidance. Validated against real-world breach data. Every framework recommendation traces back through the entire chain to its origin in Phase 1.</div>
+        </div>
+        <div class="flow-arrow final">✓</div>
+      </div>
+    </div>
+
+    <div class="pq r">
+      <div class="pq-inner">"The purpose of a methodology is not to constrain the researcher — it is to ensure that what the researcher finds can be trusted, repeated, and built upon."</div>
+    </div>
+
+    <!-- S8 -->
+    <h2 id="s8"><span class="sec-n">08</span> Acknowledged Limitations and Mitigation Strategies</h2>
+
+    <p class="r">Intellectual honesty demands that any research account for its own limitations. Four constraints shape this project, each with a documented mitigation strategy.</p>
+
+    <div class="callout red r">
+      <div class="callout-title">Limitation 1: No Access to Live Systems</div>
+      <p>The research relies on Omega Healthcare's publicly documented case studies, not direct access to production systems or internal security configurations. <strong>Mitigation:</strong> This constraint is reframed as a strength — a framework built entirely from public documentation is, by definition, more generalisable than one calibrated to proprietary system internals. The methodology is explicitly designed for organisations without access to vendor-specific architecture details.</p>
+    </div>
+
+    <div class="callout red r">
+      <div class="callout-title">Limitation 2: No Penetration Testing or Live Threat Intelligence</div>
+      <p>The research cannot validate threats by attempting to exploit them. <strong>Mitigation:</strong> Likelihood scores are grounded in published healthcare threat intelligence — HIMSS survey data, CISA advisories, and peer-reviewed AI security literature — rather than live attack data. This is the standard approach in academic threat modelling research (Shostack, 2014).</p>
+    </div>
+
+    <div class="callout red r">
+      <div class="callout-title">Limitation 3: Rapidly Evolving AI Technology</div>
+      <p>AI systems and their associated vulnerabilities evolve quickly; research conducted today may not capture threats that emerge next year. <strong>Mitigation:</strong> The STRIDE framework is technology-agnostic by design. The AI-specific threat categories incorporated are defined at the conceptual level (adversarial manipulation, data poisoning) rather than the implementation level, preserving relevance across technology generations.</p>
+    </div>
+
+    <div class="callout red r">
+      <div class="callout-title">Limitation 4: Single Case Study Organisation</div>
+      <p>Findings are grounded in one organisation's documented implementation, which may not reflect all deployment patterns. <strong>Mitigation:</strong> The framework is designed to be methodology-first rather than organisation-specific. The DFD components used (bots, AI engines, submission systems, patient data stores) are generic to healthcare RCM automation, not proprietary to Omega Healthcare, supporting transferability to other organisations.</p>
+    </div>
+
+    <!-- S9 -->
+    <h2 id="s9"><span class="sec-n">09</span> References</h2>
+
+    <ul class="ref-list r">
+      <li>Almalawi, A., Khan, A.I., Alsolami, F., Abushark, Y.B. and Alfakeeh, A.S. (2023) 'Cyber security threats in AI era: defending intelligent systems', <em>IEEE Access</em>, 11, pp. 34675–34697. https://doi.org/10.1109/ACCESS.2023.3264915</li>
+      <li>Argaw, S.T. et al. (2020) 'Cybersecurity of hospitals: discussing the challenges and working towards mitigating the risks', <em>BMC Medical Informatics and Decision Making</em>, 20(1), pp. 1–10. https://doi.org/10.1186/s12911-020-01161-7</li>
+      <li>Creswell, J.W. and Creswell, J.D. (2018) <em>Research Design: Qualitative, Quantitative, and Mixed Methods Approaches</em>. 5th edn. Thousand Oaks: Sage Publications.</li>
+      <li>Department of Health and Human Services (2013) <em>HIPAA Security Rule</em>. Available at: https://www.hhs.gov/hipaa/for-professionals/security/index.html (Accessed: 25 March 2026).</li>
+      <li>HIMSS (2023) <em>2023 HIMSS Healthcare Cybersecurity Survey</em>. Available at: https://www.himss.org/resources/2023-himss-healthcare-cybersecurity-survey (Accessed: 25 March 2026).</li>
+      <li>Qayyum, A., Qadir, J., Bilal, M. and Al-Fuqaha, A. (2021) 'Secure and robust machine learning for healthcare: A survey', <em>IEEE Reviews in Biomedical Engineering</em>, 14, pp. 156–180. https://doi.org/10.1109/RBME.2020.3013489</li>
+      <li>Robson, C. and McCartan, K. (2016) <em>Real World Research</em>. 4th edn. Chichester: John Wiley &amp; Sons.</li>
+      <li>Shostack, A. (2014) <em>Threat Modeling: Designing for Security</em>. Indianapolis: John Wiley &amp; Sons.</li>
+    </ul>
+
+  </article>
+</div>
+
+
+<script>
+  // Scroll reveal
+  const els = document.querySelectorAll('.r');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.07 });
+  els.forEach(el => io.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('article h2[id]');
+  const navItems = document.querySelectorAll('.nav-item');
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navItems.forEach(n => n.classList.remove('active'));
+        const id = e.target.id;
+        const match = document.querySelector(`.nav-item[onclick*="${id}"]`);
+        if (match) match.classList.add('active');
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(s => sectionObserver.observe(s));
+</script>
+</body>
+</html>

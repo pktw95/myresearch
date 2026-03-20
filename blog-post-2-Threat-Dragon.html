@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Post 2 — OWASP Threat Dragon | PROM05 Research Blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#f8f9fb; --white:#fff; --ink:#0f1117; --ink2:#2d3142; --muted:#7c849a;
+  --rule:#e4e7ef; --blue:#1a56db; --blue-l:#eff4ff; --blue-m:#c7d9ff;
+  --orange:#e05a00; --orange-l:#fff3eb; --green:#0e7a4e; --green-l:#eafaf3;
+  --outfit:'Outfit',sans-serif; --serif:'Source Serif 4',Georgia,serif;
+  --code:'Fira Code',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink2);font-family:var(--serif);font-size:17px;line-height:1.85;overflow-x:hidden}
+
+/* NAV */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);padding:0 28px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.topbar-brand{font-family:var(--outfit);font-weight:700;font-size:.85rem;color:var(--ink);letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.topbar-brand::before{content:'';width:8px;height:8px;background:var(--blue);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+.topbar-post{font-family:var(--code);font-size:11px;color:var(--muted);letter-spacing:.05em}
+
+/* HERO */
+.hero{background:var(--ink);padding:80px 28px 72px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 28px,rgba(255,255,255,.022) 28px,rgba(255,255,255,.022) 29px)}
+.hero::after{content:'OWASP';position:absolute;bottom:-30px;right:-20px;font-family:var(--outfit);font-weight:800;font-size:11rem;color:rgba(255,255,255,.03);line-height:1;pointer-events:none;user-select:none}
+.hero-inner{max-width:860px;margin:0 auto;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(26,86,219,.25);border:1px solid rgba(26,86,219,.5);border-radius:100px;padding:5px 14px;font-family:var(--code);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#93b8ff;margin-bottom:28px;opacity:0;animation:up .6s .1s forwards}
+.hero h1{font-family:var(--outfit);font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:800;line-height:1.1;letter-spacing:-.03em;color:#fff;margin-bottom:28px;opacity:0;animation:up .6s .2s forwards}
+.hero h1 span{color:#5b9bff}
+.hero-sub{font-family:var(--serif);font-weight:300;font-size:1.08rem;color:rgba(255,255,255,.6);max-width:580px;line-height:1.75;margin-bottom:40px;opacity:0;animation:up .6s .3s forwards}
+.hero-meta{display:flex;flex-wrap:wrap;gap:20px;font-family:var(--code);font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.08em;opacity:0;animation:up .6s .4s forwards}
+.hero-meta .sep{color:rgba(255,255,255,.12)}
+
+/* STRIP */
+.strip{background:var(--blue);padding:0 28px}
+.strip-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.ov{padding:26px 18px;border-right:1px solid rgba(255,255,255,.15);text-align:center}
+.ov:last-child{border-right:none}
+.ov-val{font-family:var(--outfit);font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:4px}
+.ov-label{font-family:var(--code);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);line-height:1.5}
+
+/* LAYOUT */
+.content{max-width:860px;margin:0 auto;padding:64px 28px 100px;display:grid;grid-template-columns:1fr 220px;gap:60px;align-items:start}
+@media(max-width:680px){.content{grid-template-columns:1fr;gap:40px}.sidebar{display:none}.strip-inner{grid-template-columns:repeat(2,1fr)}}
+
+/* ARTICLE */
+article h2{font-family:var(--outfit);font-size:1.45rem;font-weight:700;color:var(--ink);margin:56px 0 18px;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+article h2 .num{font-family:var(--code);font-size:10px;color:var(--blue);letter-spacing:.1em;background:var(--blue-l);padding:3px 8px;border-radius:4px;font-weight:400}
+article h2:first-child{margin-top:0}
+article h3{font-family:var(--outfit);font-size:1rem;font-weight:600;color:var(--ink);margin:32px 0 12px;letter-spacing:-.01em}
+article p{margin-bottom:22px;color:#3a4260;font-weight:300}
+article p strong{font-weight:600;color:var(--ink)}
+.intro-p{font-size:1.06rem;color:var(--ink2)!important;font-weight:400!important;border-left:3px solid var(--blue);padding-left:20px;margin-bottom:36px!important}
+
+/* TOOL CARD */
+.tool-card{background:var(--white);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:36px 0;box-shadow:0 2px 16px rgba(0,0,0,.05)}
+.tc-header{background:var(--blue-l);border-bottom:1px solid var(--blue-m);padding:20px 26px;display:flex;align-items:center;gap:16px}
+.tc-icon{width:44px;height:44px;background:var(--blue);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.tc-title{font-family:var(--outfit);font-weight:700;font-size:1rem;color:var(--ink)}
+.tc-url{font-family:var(--code);font-size:10.5px;color:var(--blue);margin-top:3px}
+.tc-body{padding:24px 26px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tc-item{display:flex;gap:10px;font-size:.88rem;color:#4a5270;font-weight:300;align-items:flex-start}
+.tc-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);margin-top:7px;flex-shrink:0}
+
+/* CALLOUT */
+.callout{border-radius:8px;padding:22px 26px;margin:32px 0;display:flex;gap:16px;align-items:flex-start}
+.callout.info{background:var(--blue-l);border:1px solid var(--blue-m)}
+.callout.warn{background:var(--orange-l);border:1px solid #ffd0aa}
+.callout.good{background:var(--green-l);border:1px solid #a8e8cb}
+.callout-icon{font-size:1.2rem;line-height:1;padding-top:2px;flex-shrink:0}
+.callout-content p{margin-bottom:0;font-size:.92rem;font-weight:300;color:var(--ink2)!important}
+.callout-content strong{display:block;font-family:var(--outfit);font-weight:600;font-size:.88rem;color:var(--ink)!important;margin-bottom:6px;letter-spacing:.01em}
+
+/* FEATURE GRID */
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.feat{background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:20px;transition:border-color .2s,box-shadow .2s}
+.feat:hover{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-l)}
+.feat-label{font-family:var(--outfit);font-size:.82rem;font-weight:600;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.badge{font-family:var(--code);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--blue-l);color:var(--blue);padding:2px 7px;border-radius:4px}
+.feat p{font-size:.84rem;color:var(--muted);margin:0;line-height:1.6;font-weight:300}
+
+/* STRIDE TABLE */
+.stride-table{width:100%;border-collapse:collapse;margin:28px 0;background:var(--white);border:1px solid var(--rule);border-radius:8px;overflow:hidden;font-size:.88rem}
+.stride-table thead{background:var(--ink);color:#fff}
+.stride-table th{font-family:var(--outfit);font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:12px 16px;text-align:left}
+.stride-table td{padding:12px 16px;border-top:1px solid var(--rule);color:#3a4260;vertical-align:top;font-weight:300;line-height:1.6}
+.stride-table tr:hover td{background:var(--blue-l)}
+.sl{font-family:var(--outfit);font-weight:800;font-size:1.1rem;color:var(--blue)}
+.bs{display:inline-block;font-family:var(--code);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:4px;font-weight:500}
+.bs.full{background:var(--green-l);color:var(--green)}
+.bs.part{background:var(--orange-l);color:var(--orange)}
+
+/* WORKFLOW */
+.workflow{margin:28px 0}
+.wf-step{display:flex;gap:18px;margin-bottom:4px;position:relative}
+.wf-step:not(:last-child)::after{content:'';position:absolute;left:16px;top:36px;bottom:-4px;width:1px;background:var(--rule)}
+.wf-num{width:33px;height:33px;background:var(--ink);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--outfit);font-size:.78rem;font-weight:700;flex-shrink:0;z-index:1}
+.wf-body{padding:4px 0 28px}
+.wf-title{font-family:var(--outfit);font-weight:600;font-size:.95rem;color:var(--ink);margin-bottom:5px}
+.wf-body p{font-size:.88rem;color:var(--muted);margin:0;font-weight:300;line-height:1.65}
+
+/* COMPARE */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.cmp{border-radius:8px;padding:22px;border:1px solid}
+.cmp.pros{background:var(--green-l);border-color:#a8e8cb}
+.cmp.cons{background:var(--orange-l);border-color:#ffd0aa}
+.cmp-title{font-family:var(--outfit);font-weight:700;font-size:.85rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.cmp.pros .cmp-title{color:var(--green)}
+.cmp.cons .cmp-title{color:var(--orange)}
+.cmp-list{list-style:none}
+.cmp-list li{font-size:.85rem;color:var(--ink2);padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06);display:flex;gap:8px;font-weight:300;line-height:1.5}
+.cmp-list li:last-child{border-bottom:none}
+.cmp.pros .cmp-list li::before{content:'✓';color:var(--green);font-weight:700;font-size:.78rem;flex-shrink:0;padding-top:1px}
+.cmp.cons .cmp-list li::before{content:'○';color:var(--orange);font-weight:700;font-size:.78rem;flex-shrink:0;padding-top:1px}
+
+/* PULL QUOTE */
+.pq{margin:44px 0;padding:32px 36px;border-left:4px solid var(--blue);background:var(--white);border-radius:0 8px 8px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.pq p{font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--ink)!important;font-weight:300!important;line-height:1.7;margin-bottom:0!important}
+
+/* CODE */
+.code-block{background:#1a1f2e;border-radius:8px;overflow:hidden;margin:28px 0}
+.code-header{background:#252b3d;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.code-title{font-family:var(--code);font-size:10px;letter-spacing:.1em;color:rgba(255,255,255,.4);text-transform:uppercase}
+.code-dots{display:flex;gap:6px}
+.cd{width:10px;height:10px;border-radius:50%}
+.cd:nth-child(1){background:#ff5f57}
+.cd:nth-child(2){background:#febc2e}
+.cd:nth-child(3){background:#28c840}
+.code-body{padding:20px;font-family:var(--code);font-size:.82rem;line-height:1.75;color:#c9d1e0;overflow-x:auto}
+.kw{color:#5b9bff}.str{color:#88d4a8}.cmt{color:rgba(255,255,255,.25);font-style:italic}.val{color:#ffb347}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:72px}
+.sb-box{background:var(--white);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.sb-head{background:var(--ink);padding:12px 18px;font-family:var(--outfit);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.sb-body{padding:16px 18px}
+.toc-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);cursor:pointer;transition:color .2s;font-size:.8rem;font-family:var(--outfit);font-weight:400;color:var(--ink2);line-height:1.4;align-items:flex-start}
+.toc-item:last-child{border-bottom:none;padding-bottom:0}
+.toc-item:hover{color:var(--blue)}
+.toc-n{font-family:var(--code);font-size:9px;color:var(--muted);padding-top:2px;min-width:16px;flex-shrink:0}
+.tb{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:.8rem}
+.tb:last-child{border-bottom:none;padding-bottom:0}
+.tb-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.tb-name{font-family:var(--outfit);font-weight:500;color:var(--ink);font-size:.78rem}
+.tb-type{font-family:var(--code);font-size:8.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+/* REF LIST */
+.ref-list{list-style:none;margin:8px 0 28px;padding:0}
+.ref-list li{font-size:.84rem;color:#3a4260;padding:10px 0 10px 22px;text-indent:-22px;border-bottom:1px solid var(--rule);line-height:1.75;font-weight:300}
+.ref-list li:last-child{border-bottom:none}
+.ref-list li em{font-style:italic}
+
+/* FOOTER */
+.post-footer{background:var(--ink);padding:60px 28px}
+.pf-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.pf-label{font-family:var(--code);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px}
+.pf-next{font-family:var(--outfit);font-size:1.3rem;font-weight:700;color:#fff;line-height:1.3}
+.pf-next em{color:#5b9bff;font-style:normal}
+.pf-badge{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:18px 24px;text-align:center;min-width:100px}
+.pf-badge-num{font-family:var(--outfit);font-size:2.2rem;font-weight:800;color:rgba(255,255,255,.15);line-height:1}
+.pf-badge-label{font-family:var(--code);font-size:8.5px;color:rgba(255,255,255,.2);letter-spacing:.15em;text-transform:uppercase;margin-top:4px}
+
+/* ANIM */
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.r{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.r.in{opacity:1;transform:none}
+@media(max-width:520px){.feat-grid,.compare{grid-template-columns:1fr}.tc-body{grid-template-columns:1fr}.pf-inner{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">Research Blog</div>
+  </div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">🛡 Project  Management &amp; Research Tools</div>
+    <h1>Mapping Threats Visually:<br/><span>OWASP Threat Dragon</span></h1>
+    <p class="hero-sub">A deep dive into the open-source threat modelling tool I plan to use as the methodological engine of my research — what it does, how it works, and why it fits this project.</p>
+    <div class="hero-meta">
+      <span>Pornpawee Khongthai</span>
+      <span class="sep">|</span>
+      <span>BI75MD</span>
+      <span class="sep">|</span>
+      <span>Project Reseach Management </span>
+    </div>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="strip-inner">
+    <div class="ov"><div class="ov-val">Free</div><div class="ov-label">Open-source, no licence cost</div></div>
+    <div class="ov"><div class="ov-val">STRIDE</div><div class="ov-label">Native methodology support</div></div>
+    <div class="ov"><div class="ov-val">JSON</div><div class="ov-label">Portable, reproducible output</div></div>
+    <div class="ov"><div class="ov-val">OWASP</div><div class="ov-label">Backed by global security community</div></div>
+  </div>
+</div>
+
+<div class="content">
+<article>
+
+  <p class="intro-p r">My research proposal commits to using STRIDE threat modelling as its core analytical methodology but, methodology alone is not a plan. Choosing how to <em>execute</em> that methodology is just as important as choosing the methodology itself. This post documents my exploration of <strong>OWASP Threat Dragon</strong>: what it is, how it works, how it supports STRIDE analysis, and why I believe it is the right tool for this project.</p>
+
+  <p class="r">It also serves a broader purpose. Managing a research project well requires making deliberate, documented choices about your tools and workflow not just your academic arguments. The process of selecting, learning, and critically evaluating a tool is itself a form of project management, and one that shapes every deliverable that follows.</p>
+
+  <h2 id="s1"><span class="num">01</span> What Is OWASP Threat Dragon?</h2>
+
+  <p class="r"><strong>OWASP Threat Dragon</strong> is a free, open-source threat modelling application developed and maintained by the Open Web Application Security Project — the globally respected non-profit foundation behind many of the most trusted resources in web and application security, including the famous OWASP Top Ten vulnerability list.</p>
+
+  <p class="r">Threat Dragon allows security practitioners, researchers, and developers to build visual <strong>Data Flow Diagrams (DFDs)</strong> of a system and then systematically annotate those diagrams with threats. It supports multiple threat modelling methodologies, with STRIDE as its primary and best-supported framework. The tool is available both as a web application and as a cross-platform desktop application for Windows, macOS, and Linux.</p>
+
+  <div class="tool-card r">
+    <div class="tc-header">
+      <div class="tc-icon">🐉</div>
+      <div>
+        <div class="tc-title">OWASP Threat Dragon</div>
+        <div class="tc-url">threatdragon.org &nbsp;·&nbsp; github.com/OWASP/threat-dragon</div>
+      </div>
+    </div>
+    <div class="tc-body">
+      <div class="tc-item"><div class="tc-dot"></div>Visual DFD builder with drag-and-drop interface</div>
+      <div class="tc-item"><div class="tc-dot"></div>Full STRIDE threat categorisation support</div>
+      <div class="tc-item"><div class="tc-dot"></div>Per-component threat logging with severity ratings</div>
+      <div class="tc-item"><div class="tc-dot"></div>Exportable reports in PDF and JSON formats</div>
+      <div class="tc-item"><div class="tc-dot"></div>No sign-up required — runs locally or in-browser</div>
+      <div class="tc-item"><div class="tc-dot"></div>Open-source under Apache 2.0 licence</div>
+    </div>
+  </div>
+
+  <h2 id="s2"><span class="num">02</span> Why Use a Dedicated Tool at All?</h2>
+
+  <p class="r">Threat modelling can theoretically be done with nothing more than a whiteboard and a spreadsheet. So why invest time in learning a dedicated tool? For a research project of this scope, there are four compelling reasons.</p>
+
+  <div class="feat-grid r">
+    <div class="feat">
+      <div class="feat-label">Rigour <span class="badge">Methodology</span></div>
+      <p>A dedicated threat modelling tool structures the analysis, ensuring every component is systematically examined against every STRIDE category. Without structure, it is easy to focus on obvious threats and miss subtle ones at component boundaries — exactly where sophisticated attackers look.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-label">Reproducibility <span class="badge">Research Quality</span></div>
+      <p>Saved Threat Dragon models are stored as structured JSON files — version-controllable, shareable, and replicable. This is critical for a research deliverable that needs to be transparent, auditable, and extensible by future researchers or practitioners.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-label">Communication <span class="badge">Stakeholders</span></div>
+      <p>A visual Data Flow Diagram with annotated threats communicates security analysis far more effectively to non-technical stakeholders than prose or spreadsheets. Healthcare administrators need to understand identified risks, not just the researcher's notes.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-label">Output Quality <span class="badge">Deliverable</span></div>
+      <p>Threat Dragon generates formatted threat reports directly from the model. For a project producing a Security Evaluation Framework, having structured, machine-generated threat listings as a baseline saves time and eliminates transcription errors.</p>
+    </div>
+  </div>
+
+  <h2 id="s3"><span class="num">03</span> How the Tool Works: A Research Workflow</h2>
+
+  <p class="r">Understanding Threat Dragon requires walking through the workflow a researcher would actually follow. There are five core stages, each mapping directly onto a phase of my research methodology.</p>
+
+  <div class="workflow r">
+    <div class="wf-step">
+      <div class="wf-num">1</div>
+      <div class="wf-body">
+        <div class="wf-title">Create a New Threat Model</div>
+        <p>Start a project providing a title, description, and owner details. For this research: "Omega Healthcare Denials and Appeals Automation — Security Risk Assessment." This header appears in the exported report and supports academic documentation standards.</p>
+      </div>
+    </div>
+    <div class="wf-step">
+      <div class="wf-num">2</div>
+      <div class="wf-body">
+        <div class="wf-title">Build the Data Flow Diagram</div>
+        <p>Using the visual editor, place <strong>processes</strong> (RPA bots, AI engine, submission system), <strong>data stores</strong> (patient record databases), <strong>external entities</strong> (insurance portals, clinical systems), and <strong>trust boundaries</strong> (lines separating privileged from unprivileged zones) onto the canvas. Connect them with directional data flows labelled with what PHI moves across each.</p>
+      </div>
+    </div>
+    <div class="wf-step">
+      <div class="wf-num">3</div>
+      <div class="wf-body">
+        <div class="wf-title">Annotate Each Component With Threats</div>
+        <p>Click any component to open its threat panel. For each applicable STRIDE category, add a named threat with a description, threat type, status (open / mitigated / not applicable), severity (high / medium / low), and recommended mitigation. This is where the core analytical work happens systematically, working through every component and every threat category.</p>
+      </div>
+    </div>
+    <div class="wf-step">
+      <div class="wf-num">4</div>
+      <div class="wf-body">
+        <div class="wf-title">Score and Prioritise</div>
+        <p>Threat Dragon supports severity classification at the individual threat level. Combined with the quantitative risk scoring matrix developed in Phase 3 of my methodology (Likelihood × Impact), this allows threats to be ranked by priority by telling the reader not just what could go wrong, but what matters most to address first.</p>
+      </div>
+    </div>
+    <div class="wf-step">
+      <div class="wf-num">5</div>
+      <div class="wf-body">
+        <div class="wf-title">Export and Report</div>
+        <p>Generate a full threat model report in PDF for inclusion in the research deliverable, and export the JSON model file for transparency and reproducibility. The PDF report lists every threat by component, STRIDE category, severity, and mitigation — forming the backbone of the AI Automation Security Evaluation Framework.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="s4"><span class="num">04</span> STRIDE Support: How Well Does It Fit?</h2>
+
+  <p class="r">Since STRIDE is the methodological backbone of my research, the critical question is how thoroughly Threat Dragon implements it. The table below maps each STRIDE category to the tool's support level and the specific healthcare automation context it addresses.</p>
+
+  <div class="r" style="overflow-x:auto">
+  <table class="stride-table">
+    <thead>
+      <tr><th>Category</th><th>Full Name</th><th>TD Support</th><th>Healthcare Automation Context</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="sl">S</span></td><td>Spoofing</td><td><span class="bs full">Full</span></td><td>BOT impersonation of clinician credentials; fake insurer portal responses injected into the pipeline</td></tr>
+      <tr><td><span class="sl">T</span></td><td>Tampering</td><td><span class="bs full">Full</span></td><td>Data poisoning of AI training sets; manipulation of denial codes in transit between systems</td></tr>
+      <tr><td><span class="sl">R</span></td><td>Repudiation</td><td><span class="bs full">Full</span></td><td>BOT actions that evade audit trails; inability to attribute automated decisions to a responsible party</td></tr>
+      <tr><td><span class="sl">I</span></td><td>Information Disclosure</td><td><span class="bs full">Full</span></td><td>PHI exfiltration via compromised BOT; model inversion attacks extracting patient data from AI models</td></tr>
+      <tr><td><span class="sl">D</span></td><td>Denial of Service</td><td><span class="bs full">Full</span></td><td>Automation pipeline shutdown disrupting revenue cycle operations and delaying patient care</td></tr>
+      <tr><td><span class="sl">E</span></td><td>Elevation of Privilege</td><td><span class="bs full">Full</span></td><td>BOT credential escalation from service account to admin; AI model accessing broader data than intended</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p class="r">Critically, while Threat Dragon provides excellent structure for all six core STRIDE categories, it does not natively model <strong>AI-specific threats</strong> such as adversarial inputs, membership inference attacks, or model inversion. For my research, this means using Threat Dragon's custom threat description fields to document these AI-native vulnerabilities essentially, extending the standard STRIDE taxonomy within the tool's existing framework. This is a deliberate and documented methodological choice, not a limitation of the analysis.</p>
+
+  <div class="callout info r">
+    <div class="callout-icon">ℹ️</div>
+    <div class="callout-content">
+      <strong>Extending STRIDE for AI-Native Threats</strong>
+      <p>Threat Dragon allows free-text threat descriptions, meaning AI-specific vulnerabilities can be added as custom entries under the most relevant STRIDE category. A model poisoning attack maps naturally under <em>Tampering</em>; a membership inference attack maps under <em>Information Disclosure</em>. This extension approach is acknowledged in the academic literature on AI threat modelling and is explicitly documented in my research methodology.</p>
+    </div>
+  </div>
+
+  <h2 id="s5"><span class="num">05</span> What the Output Looks Like</h2>
+
+  <p class="r">Threat Dragon stores models as human-readable JSON files. A simplified extract below shows what a single threat entry looks like in the exported output and that illustrating the structured data that feeds directly into the risk scoring matrix.</p>
+
+  <div class="code-block r">
+    <div class="code-header">
+      <div class="code-dots"><div class="cd"></div><div class="cd"></div><div class="cd"></div></div>
+      <div class="code-title">threat-model.json — example threat entry</div>
+    </div>
+    <div class="code-body">
+<span class="cmt">// Threat logged against the Data Collection BOT component</span>
+{
+  <span class="kw">"title"</span>:       <span class="str">"BOT Credential Spoofing via Stolen Session Token"</span>,
+  <span class="kw">"type"</span>:        <span class="str">"Spoofing"</span>,
+  <span class="kw">"status"</span>:      <span class="str">"Open"</span>,
+  <span class="kw">"severity"</span>:    <span class="str">"High"</span>,
+  <span class="kw">"description"</span>: <span class="str">"Attacker intercepts the BOT's auth token,
+    enabling impersonation to access clinical systems
+    and exfiltrate PHI at scale without triggering
+    standard user-level security alerts."</span>,
+  <span class="kw">"mitigation"</span>:  <span class="str">"Short-lived tokens with mutual TLS auth;
+    BOT-specific service accounts scoped to minimum
+    necessary data access per HIPAA Security Rule."</span>,
+  <span class="kw">"score"</span>:       <span class="val">16</span>  <span class="cmt">// Likelihood(4) × Impact(4)</span>
+}
+    </div>
+  </div>
+
+  <p class="r">Each entry captures the component affected, the STRIDE category, severity, a description of the attack scenario, and a mapped mitigation. When this structure is replicated across all system components and all threat categories, it produces the quantitative foundation of the Security Evaluation Framework.</p>
+
+  <h2 id="s6"><span class="num">06</span> Honest Evaluation: Strengths and Limitations</h2>
+
+  <p class="r">No tool is perfect, and a credible research blog demands an honest assessment of both what Threat Dragon does well and where it falls short for this specific project.</p>
+
+  <div class="compare r">
+    <div class="cmp pros">
+      <div class="cmp-title">✓ Strengths</div>
+      <ul class="cmp-list">
+        <li>Free and open-source — no cost barrier or vendor dependency</li>
+        <li>STRIDE is the native methodology — minimal configuration needed</li>
+        <li>JSON output enables version control and full reproducibility</li>
+        <li>Backed by OWASP — academically credible and widely cited</li>
+        <li>PDF report export directly supports research deliverables</li>
+        <li>Runs offline — no cloud data sharing concerns for sensitive research</li>
+        <li>Active community, documentation, and ongoing development</li>
+      </ul>
+    </div>
+    <div class="cmp cons">
+      <div class="cmp-title">○ Limitations to Manage</div>
+      <ul class="cmp-list">
+        <li>No native AI/ML threat categories — requires manual extension</li>
+        <li>Quantitative risk scoring is not automated — needs a supplementary matrix</li>
+        <li>Learning curve for building clean, readable DFD layouts</li>
+        <li>No built-in HIPAA control mapping — framework layer must handle this</li>
+        <li>Limited real-time collaboration — primarily a single-user tool</li>
+        <li>No automatic CVSS score integration</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="r">These limitations are known and manageable. The AI threat extension is documented in the methodology; the quantitative scoring matrix is built separately in a spreadsheet; HIPAA control mapping lives in the framework documentation layer. None of these gaps undermine the tool's fitness for purpose whcih they simply require clarity about where the tool ends and where additional analytical work begins.</p>
+
+  <h2 id="s7"><span class="num">07</span> Why Threat Dragon Over the Alternatives?</h2>
+
+  <p class="r">My research proposal also identified <strong>Microsoft Threat Modeling Tool</strong> as a candidate. Both support STRIDE natively, but they differ in ways that matter for independent academic research.</p>
+
+  <div class="callout warn r">
+    <div class="callout-icon">⚖️</div>
+    <div class="callout-content">
+      <strong>Microsoft Threat Modeling Tool — Key Trade-offs</strong>
+      <p>Microsoft's tool is Windows-only, template-centric (optimised for Azure/Microsoft architecture), and produces outputs tightly formatted for Microsoft's own security documentation ecosystem. For research intended to be platform-agnostic and generalisable across diverse healthcare organisations, not tied to any vendor's stack, these constraints are significant. Threat Dragon's cross-platform availability and vendor-neutral design make it the stronger choice for producing a framework applicable at scale.</p>
+    </div>
+  </div>
+
+  <p class="r">There is also an important alignment between Threat Dragon's community foundation and the spirit of this research. OWASP's mission is to make security knowledge freely available. A research framework built with OWASP tooling is itself consistent with the principle that healthcare security guidance should be accessible to organisations of all sizes, not only those with enterprise IT budgets.</p>
+
+  <div class="pq r">
+    <p>A threat modelling tool does not do the thinking for you. It gives the thinking a structure. The value of Threat Dragon is not that it identifies threats which the researcher does that. It is that it forces you to be systematic about every component, every boundary, and every category, so that nothing is examined in isolation and nothing is accidentally overlooked.</p>
+  </div>
+
+  <h2 id="s8"><span class="num">08</span> How I Plan to Use It in My Research</h2>
+
+  <p class="r">Concretely, Threat Dragon will serve three distinct functions throughout the project.</p>
+
+  <p class="r"><strong>Primary analytical tool for Phase 2.</strong> The research methodology's second phase is systematic STRIDE analysis of each component of Omega Healthcare's automation system. Threat Dragon will be the working environment for that analysis the canvas on which the DFD is constructed and the interface through which every threat is logged, described, and rated.</p>
+
+  <p class="r"><strong>Source of structured data for Phase 3.</strong> The threat entries exported from Threat Dragon feed directly into the quantitative risk scoring matrix. The tool's per-threat severity ratings provide the starting point for Likelihood × Impact calculations, refined using published healthcare threat intelligence and HIPAA compliance impact assessments.</p>
+
+  <p class="r"><strong>Documentation backbone for the Framework.</strong> The exported PDF report forms the threat identification annex of the AI Automation Security Evaluation Framework, the primary research deliverable. Rather than manually re-documenting every identified threat in prose, the structured report provides a transparent, traceable record that reviewers can link back to the original model file.</p>
+
+  <div class="callout good r">
+    <div class="callout-icon">✅</div>
+    <div class="callout-content">
+      <strong>Project Management Value</strong>
+      <p>Beyond its analytical function, Threat Dragon also serves as a living project management document. The model file is updated continuously as new threats are identified or mitigations refined. Its JSON format means it can be committed to version control alongside written drafts, creating a full audit trail of how the threat model evolved across the research timeline. That is good research practice and good project hygiene in equal measure.</p>
+    </div>
+  </div>
+
+  <p class="r">In a research project fundamentally about the risks of uncontrolled automation, there is a fitting coherence in choosing a tool that itself enforces discipline, structure, and transparency at every step. That, ultimately, is what OWASP Threat Dragon offers not magic, but method.</p>
+
+  <h2 id="s9"><span class="num">09</span> References</h2>
+
+  <ul class="ref-list r">
+    <li>Almalawi, A., Khan, A.I., Alsolami, F., Abushark, Y.B. and Alfakeeh, A.S. (2023) 'Cyber security threats in AI era: defending intelligent systems', <em>IEEE Access</em>, 11, pp. 34675–34697. Available at: https://doi.org/10.1109/ACCESS.2023.3264915 (Accessed: 18 March 2026).</li>
+    <li>Microsoft (2024) <em>Microsoft Threat Modeling Tool</em>. Available at: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool (Accessed: 18 March 2026).</li>
+    <li>OWASP (2024) <em>Threat Dragon</em>. Available at: https://owasp.org/www-project-threat-dragon/ (Accessed: 18 March 2026).</li>
+    <li>Omega Healthcare (2025) <em>Improved and Streamlined Denials and Appeals Processes: Case Study</em>. Available at: https://www.omegahms.com/case-studies/denials-appeals (Accessed: 18 March 2026).</li>
+    <li>Qayyum, A., Qadir, J., Bilal, M. and Al-Fuqaha, A. (2021) 'Secure and robust machine learning for healthcare: A survey', <em>IEEE Reviews in Biomedical Engineering</em>, 14, pp. 156–180. Available at: https://doi.org/10.1109/RBME.2020.3013489 (Accessed: 18 March 2026).</li>
+    <li>Shostack, A. (2014) <em>Threat Modeling: Designing for Security</em>. Indianapolis: John Wiley &amp; Sons.</li>
+    <li>U.S. Department of Health and Human Services (2013) <em>HIPAA Security Rule</em>. Available at: https://www.hhs.gov/hipaa/for-professionals/security/index.html (Accessed: 18 March 2026).</li>
+  </ul>
+
+</article>
+
+<aside class="sidebar">
+  <div class="sb-box">
+    <div class="sb-head">In This Post</div>
+    <div class="sb-body">
+      <div class="toc-item" onclick="document.getElementById('s1').scrollIntoView({behavior:'smooth'})"><span class="toc-n">01</span>What Is OWASP Threat Dragon?</div>
+      <div class="toc-item" onclick="document.getElementById('s2').scrollIntoView({behavior:'smooth'})"><span class="toc-n">02</span>Why Use a Dedicated Tool?</div>
+      <div class="toc-item" onclick="document.getElementById('s3').scrollIntoView({behavior:'smooth'})"><span class="toc-n">03</span>Research Workflow</div>
+      <div class="toc-item" onclick="document.getElementById('s4').scrollIntoView({behavior:'smooth'})"><span class="toc-n">04</span>STRIDE Support</div>
+      <div class="toc-item" onclick="document.getElementById('s5').scrollIntoView({behavior:'smooth'})"><span class="toc-n">05</span>What the Output Looks Like</div>
+      <div class="toc-item" onclick="document.getElementById('s6').scrollIntoView({behavior:'smooth'})"><span class="toc-n">06</span>Strengths &amp; Limitations</div>
+      <div class="toc-item" onclick="document.getElementById('s7').scrollIntoView({behavior:'smooth'})"><span class="toc-n">07</span>Why Not Microsoft TMT?</div>
+      <div class="toc-item" onclick="document.getElementById('s8').scrollIntoView({behavior:'smooth'})"><span class="toc-n">08</span>How I'll Use It</div>
+      <div class="toc-item" onclick="document.getElementById('s9').scrollIntoView({behavior:'smooth'})"><span class="toc-n">09</span>References</div>
+    </div>
+  </div>
+
+  <div class="sb-box">
+    <div class="sb-head">Tools in This Research</div>
+    <div class="sb-body">
+      <div class="tb"><div class="tb-dot" style="background:#1a56db"></div><div><div class="tb-name">OWASP Threat Dragon</div><div class="tb-type">Threat Modelling</div></div></div>
+      <div class="tb"><div class="tb-dot" style="background:#0e7a4e"></div><div><div class="tb-name">Microsoft Excel</div><div class="tb-type">Risk Scoring Matrix</div></div></div>
+      <div class="tb"><div class="tb-dot" style="background:#b07c2a"></div><div><div class="tb-name">Lucidchart</div><div class="tb-type">Workflow Diagrams</div></div></div>
+      <div class="tb"><div class="tb-dot" style="background:#7c3aed"></div><div><div class="tb-name">Zotero</div><div class="tb-type">Reference Management</div></div></div>
+    </div>
+  </div>
+
+  <div class="sb-box">
+    <div class="sb-head">Key Links</div>
+    <div class="sb-body" style="font-family:'Fira Code',monospace;font-size:.75rem;line-height:2.2;color:#1a56db">
+      <div>threatdragon.org</div>
+      <div>owasp.org</div>
+      <div style="color:var(--muted);font-size:.7rem">github.com/OWASP/<br/>threat-dragon</div>
+    </div>
+  </div>
+</aside>
+</div>
+
+<script>
+  const els = document.querySelectorAll('.r');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>

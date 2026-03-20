@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Post 4 — Researching at the Forefront | PROM05 Research Project Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Epilogue:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy:    #0f172a;
+  --navy2:   #1e293b;
+  --navy3:   #334155;
+  --gold:    #d4a017;
+  --gold-l:  #fefce8;
+  --gold-m:  #fde68a;
+  --cream:   #fdfbf7;
+  --paper:   #f8f5ef;
+  --ink:     #1a1510;
+  --ink2:    #3d3428;
+  --muted:   #7a6f62;
+  --rule:    #e8e0d4;
+  --teal:    #0f766e;
+  --teal-l:  #f0fdfa;
+  --rose:    #9f1239;
+  --rose-l:  #fff1f2;
+  --blue:    #1e40af;
+  --blue-l:  #eff6ff;
+  --spec:    'Spectral', Georgia, serif;
+  --epi:     'Epilogue', sans-serif;
+  --mono:    'Roboto Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink2); font-family: var(--spec); font-size: 17.5px; line-height: 1.85; overflow-x: hidden; }
+
+/* ── MASTHEAD ── */
+.masthead {
+  background: var(--navy);
+  padding: 14px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(212,160,23,0.2);
+}
+.m-brand {
+  font-family: var(--epi);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 0.04em;
+}
+.m-right {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.1em;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.m-tag {
+  background: rgba(212,160,23,0.15);
+  border: 1px solid rgba(212,160,23,0.35);
+  color: #fbbf24;
+  padding: 3px 10px;
+  border-radius: 3px;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  padding: 72px 36px 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* diagonal gold rule */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+}
+
+/* large faint text watermark */
+.hero-watermark {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  font-family: var(--epi);
+  font-weight: 800;
+  font-size: 9rem;
+  color: rgba(255,255,255,0.025);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.03em;
+}
+
+.hero-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.post-kicker {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: up 0.6s 0.1s forwards;
+}
+.post-kicker::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero h1 {
+  font-family: var(--spec);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 22px;
+  opacity: 0;
+  animation: up 0.6s 0.2s forwards;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: #fbbf24;
+}
+
+.hero-deck {
+  font-family: var(--spec);
+  font-size: 1.05rem;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,0.55);
+  max-width: 600px;
+  line-height: 1.75;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: up 0.6s 0.3s forwards;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  opacity: 0;
+  animation: up 0.6s 0.4s forwards;
+}
+
+.hero-chip {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 11px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 3px;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ── LAYOUT ── */
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 60px 36px 96px;
+  display: grid;
+  grid-template-columns: 1fr 210px;
+  gap: 60px;
+  align-items: start;
+}
+
+@media(max-width:700px) {
+  .page { grid-template-columns: 1fr; gap: 32px; }
+  .sidebar { display: none; }
+}
+
+/* ── ARTICLE ── */
+article h2 {
+  font-family: var(--epi);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 52px 0 18px;
+  letter-spacing: -0.02em;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--navy);
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+article h2:first-child { margin-top: 0; }
+article h2 .sec-n {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--gold);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  padding-bottom: 0;
+  flex-shrink: 0;
+}
+
+article h3 {
+  font-family: var(--epi);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 32px 0 12px;
+}
+
+article p {
+  margin-bottom: 22px;
+  color: var(--ink2);
+  font-weight: 300;
+  line-height: 1.88;
+}
+article p strong { font-weight: 600; color: var(--ink); }
+
+.lead {
+  font-family: var(--spec);
+  font-size: 1.12rem;
+  font-style: italic;
+  color: var(--ink);
+  font-weight: 300;
+  line-height: 1.8;
+  border-left: 3px solid var(--gold);
+  padding-left: 22px;
+  margin-bottom: 36px !important;
+}
+
+/* drop cap */
+.drop::first-letter {
+  font-family: var(--spec);
+  font-size: 4.2rem;
+  font-weight: 700;
+  float: left;
+  line-height: 0.82;
+  margin-right: 9px;
+  margin-top: 8px;
+  color: var(--navy);
+}
+
+/* ── PULL QUOTE ── */
+.pq {
+  margin: 44px 0;
+  padding: 28px 32px;
+  background: var(--navy);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.pq::before {
+  content: '"';
+  position: absolute;
+  top: -16px; left: 16px;
+  font-family: var(--spec);
+  font-size: 7rem;
+  color: rgba(212,160,23,0.15);
+  line-height: 1;
+}
+.pq p {
+  font-family: var(--spec);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: rgba(255,255,255,0.85) !important;
+  font-weight: 300 !important;
+  line-height: 1.7;
+  margin-bottom: 0 !important;
+  position: relative;
+  z-index: 1;
+}
+.pq cite {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-top: 12px;
+  font-style: normal;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── CALLOUT ── */
+.callout {
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin: 32px 0;
+  border-left: 3px solid;
+}
+.callout.gold  { background: var(--gold-l);  border-color: var(--gold);  }
+.callout.teal  { background: var(--teal-l);  border-color: var(--teal);  }
+.callout.navy  { background: #f0f4fa;        border-color: var(--blue);  }
+.callout.rose  { background: var(--rose-l);  border-color: var(--rose);  }
+
+.callout-title {
+  font-family: var(--epi);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+.callout.gold .callout-title  { color: #92620a; }
+.callout.teal .callout-title  { color: var(--teal); }
+.callout.navy .callout-title  { color: var(--blue); }
+.callout.rose .callout-title  { color: var(--rose); }
+.callout p { font-size: 0.9rem; color: var(--ink2); margin-bottom: 0; font-weight: 300; }
+
+/* ── COMPARISON GRID ── */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 28px 0;
+}
+.cg-card {
+  background: #fff;
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  padding: 18px 20px;
+  border-top: 3px solid;
+}
+.cg-card.std  { border-top-color: var(--navy3); }
+.cg-card.fore { border-top-color: var(--gold);  }
+
+.cg-label {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.cg-card.std  .cg-label { color: var(--navy3); }
+.cg-card.fore .cg-label { color: #92620a; }
+
+.cg-item {
+  display: flex;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--ink2);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 300;
+  line-height: 1.5;
+  align-items: flex-start;
+}
+.cg-item:last-child { border-bottom: none; }
+.cg-item::before { content: '·'; flex-shrink: 0; padding-top: 0px; }
+.cg-card.std  .cg-item::before { color: var(--navy3); }
+.cg-card.fore .cg-item::before { color: var(--gold); }
+
+/* ── ADAPTATION TABLE ── */
+.adapt-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 0.86rem;
+}
+.adapt-table thead { background: var(--navy); color: #fff; }
+.adapt-table th {
+  font-family: var(--epi);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 11px 15px;
+  text-align: left;
+}
+.adapt-table td {
+  padding: 11px 15px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink2);
+  vertical-align: top;
+  font-weight: 300;
+  line-height: 1.6;
+}
+.adapt-table tr:hover td { background: var(--gold-l); }
+.adapt-pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.ap-high { background: var(--rose-l);  color: var(--rose); }
+.ap-med  { background: var(--gold-l);  color: #92620a; }
+.ap-low  { background: var(--teal-l);  color: var(--teal); }
+
+/* ── TENSION BOXES ── */
+.tension-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  margin: 28px 0;
+  align-items: center;
+}
+.tension-card {
+  background: #fff;
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  padding: 16px 18px;
+}
+.tension-card.challenge { border-left: 3px solid var(--rose); }
+.tension-card.response  { border-left: 3px solid var(--teal); }
+.tc-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+.tension-card.challenge .tc-label { color: var(--rose); }
+.tension-card.response  .tc-label { color: var(--teal); }
+.tc-title {
+  font-family: var(--epi);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.tc-body {
+  font-family: var(--spec);
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.6;
+  font-weight: 300;
+}
+.tension-arrow {
+  text-align: center;
+  padding: 0 10px;
+  font-size: 1.2rem;
+  color: var(--gold);
+}
+
+/* ── REF LIST ── */
+.ref-list { list-style: none; margin: 8px 0; }
+.ref-list li {
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding: 9px 0 9px 20px;
+  text-indent: -20px;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.7;
+  font-weight: 300;
+}
+.ref-list li:last-child { border-bottom: none; }
+.ref-list li em { font-style: italic; }
+
+/* ── SIDEBAR ── */
+.sidebar { position: sticky; top: 24px; }
+.sb-box {
+  background: #fff;
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.sb-head {
+  background: var(--navy);
+  padding: 10px 15px;
+  font-family: var(--epi);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+.sb-body { padding: 12px 15px; }
+.toc-item {
+  display: flex;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+  font-family: var(--epi);
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--muted);
+  transition: color 0.2s;
+  line-height: 1.35;
+}
+.toc-item:last-child { border-bottom: none; padding-bottom: 0; }
+.toc-item:hover { color: var(--navy); }
+.toc-n { font-family: var(--mono); font-size: 9px; color: var(--gold); flex-shrink: 0; padding-top: 1px; }
+
+.theme-item {
+  font-family: var(--spec);
+  font-size: 0.8rem;
+  color: var(--ink2);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.4;
+}
+.theme-item:last-child { border-bottom: none; }
+
+/* ── FOOTER ── */
+.post-footer { background: var(--navy); padding: 52px 36px; }
+.pf-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.pf-label { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.28); margin-bottom: 8px; }
+.pf-next { font-family: var(--spec); font-size: 1.2rem; font-style: italic; font-weight: 600; color: #fff; line-height: 1.35; }
+.pf-next em { color: #fbbf24; font-style: normal; }
+.pf-num { font-family: var(--spec); font-size: 5rem; font-weight: 700; color: rgba(255,255,255,0.04); line-height: 1; flex-shrink: 0; }
+
+/* ── ANIMATIONS ── */
+@keyframes up { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
+.r { opacity:0; transform:translateY(18px); transition:opacity 0.65s ease, transform 0.65s ease; }
+.r.in { opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="m-brand">PROM05 Research Project Management &nbsp;·&nbsp; Pornpawee Khongthai</div>
+  <div class="m-right">
+    <span class="m-tag">Reflective Practice</span>
+    <span>Post 04</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-watermark">Forefront</div>
+  <div class="hero-inner">
+    <div class="post-kicker">Post No. 4 &mdash; Project Management &amp; Research Approach</div>
+    <h1>Researching at the <em>Forefront</em>:<br/>When the Map Does Not Exist Yet</h1>
+    <p class="hero-deck">How standard approaches to project management and research evaluation need to be rethought when the field you are studying is still being written — and what that means specifically for research into AI security in healthcare.</p>
+    <div class="hero-meta">
+      <span class="hero-chip">Project Management</span>
+      <span class="hero-chip">Research Design</span>
+      <span class="hero-chip">Emerging Technology</span>
+      <span class="hero-chip">Reflective Practice</span>
+      <span class="hero-chip">AI Security</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+<article>
+
+  <p class="lead r">Most project management frameworks were built for situations where the destination is known. In frontier research, it is not. This post reflects on what that difference demands — and how the approach taken in this project has been shaped by working at the intersection of three rapidly evolving disciplines simultaneously.</p>
+
+  <h2 id="s1"><span class="sec-n">01</span> What "Forefront" Actually Means</h2>
+
+  <p class="drop r">To research at the forefront of a discipline is not simply to study something recent. It means working in a space where the primary literature is still thin, where practitioner knowledge outpaces academic publication, where the phenomenon under study may change faster than the research cycle, and where established frameworks may not yet apply. These are not minor inconveniences to manage around — they are fundamental characteristics that reshape how a research project must be designed, managed, and evaluated.</p>
+
+  <p class="r">My research sits at the intersection of three fields, each of which is independently fast-moving: <strong>AI and machine learning systems</strong>, which are advancing on a timescale measured in months; <strong>healthcare cybersecurity</strong>, where the threat landscape evolves continuously in response to attacker behaviour; and <strong>healthcare revenue cycle management automation</strong>, where organisational adoption is accelerating ahead of the academic literature's ability to study it. The convergence of all three creates a research space that is genuinely at the forefront — not as a marketing claim, but as a structural reality that has required deliberate methodological choices throughout this project.</p>
+
+  <div class="callout gold r">
+    <div class="callout-title">The Core Challenge</div>
+    <p>When researching an established field, a literature review tells you what is known and what gaps remain. When researching at the forefront, the literature review tells you what <em>was</em> known eighteen months ago — and the gap you are filling may not yet have a name. The researcher must be both student and cartographer simultaneously.</p>
+  </div>
+
+  <h2 id="s2"><span class="sec-n">02</span> Standard Research Management and Its Assumptions</h2>
+
+  <p class="r">Conventional research project management — as described by Robson and McCartan (2016) and widely taught in postgraduate programmes — is built on several assumptions that deserve scrutiny when applied to frontier research. The first is that the research questions can be finalised before data collection begins. The second is that the methodology can be fully specified in advance. The third is that the literature review, once conducted, provides a stable theoretical foundation for the rest of the project.</p>
+
+  <p class="r">These assumptions hold well for established research domains. A study of nurse job satisfaction can be designed in full before fieldwork begins, because the domain is mature, the instruments are validated, and the theoretical landscape is stable. The same is not true when studying AI-specific attack vectors against healthcare automation systems in 2026.</p>
+
+  <div class="compare-grid r">
+    <div class="cg-card std">
+      <div class="cg-label">Standard Research Context</div>
+      <div class="cg-item">Established body of validated frameworks</div>
+      <div class="cg-item">Literature review provides stable foundation</div>
+      <div class="cg-item">Research questions fixed at outset</div>
+      <div class="cg-item">Methodology fully specified in advance</div>
+      <div class="cg-item">Success criteria are well-defined</div>
+      <div class="cg-item">Peer-reviewed precedents for most choices</div>
+    </div>
+    <div class="cg-card fore">
+      <div class="cg-label">Forefront Research Context</div>
+      <div class="cg-item">Frameworks adapted or constructed by researcher</div>
+      <div class="cg-item">Literature is partial, recent, and rapidly superseded</div>
+      <div class="cg-item">Questions may evolve as understanding develops</div>
+      <div class="cg-item">Methodology requires iterative refinement</div>
+      <div class="cg-item">Novel success criteria must be justified</div>
+      <div class="cg-item">Researcher must exercise independent judgement more frequently</div>
+    </div>
+  </div>
+
+  <p class="r">This is not to suggest that rigour is less important in frontier research — in fact the opposite is true. Precisely because the literature cannot validate every choice, the researcher must be more explicit, not less, about justifying their methodological decisions. The burden of proof shifts from "this is the established approach" to "this is the best available approach given current knowledge, and here is why."</p>
+
+  <h2 id="s3"><span class="sec-n">03</span> How the Project Plan Was Adapted</h2>
+
+  <p class="r">Three specific adaptations were made to the standard linear project plan in response to the frontier nature of this research, each of which reflects a deliberate choice rather than a compromise.</p>
+
+  <h3>Adaptation 1: Technology-Agnostic Methodology</h3>
+
+  <p class="r">The most significant adaptation was the decision to anchor the methodology in STRIDE — a threat modelling framework that operates at the conceptual level of what a system <em>does</em>, rather than what specific technology it uses. This was a direct response to the pace of change in AI systems. A methodology calibrated to specific model architectures or automation platforms current in early 2026 risks being outdated before the research is completed.</p>
+
+  <p class="r">STRIDE's six categories — Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege — are abstractions stable enough to apply to any generation of AI automation technology. The decision to extend STRIDE with AI-specific threat categories (model poisoning, adversarial inputs, membership inference) rather than adopt a wholly AI-native framework reflects the same logic: build on stable foundations and extend carefully, rather than rely on frameworks that may themselves be superseded.</p>
+
+  <h3>Adaptation 2: Publicly Available Documentation as Primary Source</h3>
+
+  <p class="r">In established research areas, primary data collection from human participants or direct system access is the gold standard. In this research, the deliberate choice to use published case study documentation as the primary source — rather than seeking direct access to Omega Healthcare's systems — was driven partly by access constraints, but is also a methodological strength specific to forefront research.</p>
+
+  <div class="pq r">
+    <p>A security evaluation framework built from publicly available documentation is, almost by definition, more generalisable than one calibrated to the proprietary internals of a single organisation. What can be observed from the outside is precisely what other organisations — with the same external documentation footprint — can use to assess their own risk.</p>
+    <cite>— Methodological reflection, PROM04 Research Blog</cite>
+  </div>
+
+  <p class="r">This also addresses a practical reality of forefront research: access to cutting-edge operational systems is rarely granted to independent researchers. The methodology must be designed to produce rigorous findings with the evidence that is actually available, not the evidence that would be ideal in theory.</p>
+
+  <h3>Adaptation 3: Iterative Phase Design With Explicit Checkpoints</h3>
+
+  <p class="r">The four-phase structure — system analysis, STRIDE modelling, risk quantification, framework development — was deliberately designed to allow each phase to inform the next rather than requiring all decisions to be made upfront. This reflects a principle borrowed from agile software development and applied to research: <strong>iterate with feedback</strong> rather than execute a fixed plan in sequence.</p>
+
+  <p class="r">In practice this means that the threat register produced in Phase 2 directly shapes the scope of the risk scoring matrix in Phase 3. If Phase 2 surfaces an unanticipated category of AI-specific threat — as is plausible in a fast-moving field — the Phase 3 matrix can accommodate it without requiring the entire project plan to be revised. The phases are checkpoints, not commitments.</p>
+
+  <h2 id="s4"><span class="sec-n">04</span> Adapting the Evaluation Approach</h2>
+
+  <p class="r">The evaluation methodology — how I will know whether the research has succeeded — required adaptation in four specific areas when the frontier nature of the discipline is taken seriously.</p>
+
+  <div class="r" style="overflow-x:auto">
+  <table class="adapt-table">
+    <thead>
+      <tr>
+        <th>Evaluation Dimension</th>
+        <th>Standard Approach</th>
+        <th>Forefront Adaptation</th>
+        <th>Urgency</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Literature Validation</strong></td>
+        <td>Findings corroborated by established peer-reviewed consensus</td>
+        <td>Corroborated by most recent available publications; grey literature (CISA, HIMSS) used to supplement academic lag</td>
+        <td><span class="adapt-pill ap-high">High</span></td>
+      </tr>
+      <tr>
+        <td><strong>Framework Completeness</strong></td>
+        <td>Measured against existing validated frameworks in the domain</td>
+        <td>Measured against: (1) HIPAA Security Rule coverage, (2) published breach case studies, (3) AI security literature — no single precedent exists</td>
+        <td><span class="adapt-pill ap-high">High</span></td>
+      </tr>
+      <tr>
+        <td><strong>Threat Coverage</strong></td>
+        <td>All relevant threats identified against established taxonomy</td>
+        <td>STRIDE taxonomy extended with AI-native categories; completeness criterion is component coverage rather than taxonomy completeness</td>
+        <td><span class="adapt-pill ap-med">Medium</span></td>
+      </tr>
+      <tr>
+        <td><strong>Generalisability</strong></td>
+        <td>Assessed by replication across multiple study sites</td>
+        <td>Assessed by technology-agnostic design and explicit limitation documentation — replication across sites is not feasible in this timeframe</td>
+        <td><span class="adapt-pill ap-med">Medium</span></td>
+      </tr>
+      <tr>
+        <td><strong>Temporal Relevance</strong></td>
+        <td>Not typically an evaluation criterion in stable fields</td>
+        <td>Explicitly addressed: framework uses conceptual rather than implementation-level threat categories to preserve relevance beyond current technology generation</td>
+        <td><span class="adapt-pill ap-med">Medium</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="s5"><span class="sec-n">05</span> The Three Tensions Frontier Research Creates</h2>
+
+  <p class="r">Working at the forefront creates recurring tensions that do not exist in the same form in established research. Three have been particularly present in this project.</p>
+
+  <div class="tension-row r">
+    <div class="tension-card challenge">
+      <div class="tc-label">Tension 01 — Challenge</div>
+      <div class="tc-title">Rigour vs. Currency</div>
+      <div class="tc-body">Academic rigour demands peer-reviewed sources. But peer review takes 12–18 months. The most current knowledge about AI security threats lives in conference preprints, vendor advisories, and grey literature — none of which carry the same epistemic weight.</div>
+    </div>
+    <div class="tension-arrow">⇄</div>
+    <div class="tension-card response">
+      <div class="tc-label">Response Taken</div>
+      <div class="tc-title">Tiered Source Strategy</div>
+      <div class="tc-body">Peer-reviewed literature provides the theoretical framework; grey literature (HIMSS surveys, CISA advisories, OCR enforcement actions) provides current empirical grounding. Each source type is used explicitly for what it does best — neither replaces the other.</div>
+    </div>
+  </div>
+
+  <div class="tension-row r">
+    <div class="tension-card challenge">
+      <div class="tc-label">Tension 02 — Challenge</div>
+      <div class="tc-title">Specificity vs. Longevity</div>
+      <div class="tc-body">The more specific the framework — calibrated to current model architectures, specific automation platforms, particular regulatory versions — the more actionable it is today and the less relevant it will be in three years.</div>
+    </div>
+    <div class="tension-arrow">⇄</div>
+    <div class="tension-card response">
+      <div class="tc-label">Response Taken</div>
+      <div class="tc-title">Conceptual-Level Design</div>
+      <div class="tc-body">Threat categories are defined at the conceptual level (what category of attack) rather than the implementation level (which specific exploit or CVE). Mitigation guidance references HIPAA control categories rather than specific vendor products.</div>
+    </div>
+  </div>
+
+  <div class="tension-row r">
+    <div class="tension-card challenge">
+      <div class="tc-label">Tension 03 — Challenge</div>
+      <div class="tc-title">Completeness vs. Feasibility</div>
+      <div class="tc-body">At the forefront, the full scope of relevant threats is, by definition, not yet known. A framework that claims completeness in this context is either dishonest or has drawn its boundaries too conservatively.</div>
+    </div>
+    <div class="tension-arrow">⇄</div>
+    <div class="tension-card response">
+      <div class="tc-label">Response Taken</div>
+      <div class="tc-title">Explicit Scope and Limitation</div>
+      <div class="tc-body">The framework is positioned as a systematic baseline, not an exhaustive catalogue. Limitations are documented explicitly. The validation benchmark targets ≥80% coverage of known exploit vectors — acknowledging that the remaining 20% represents the genuinely unknown frontier.</div>
+    </div>
+  </div>
+
+  <h2 id="s6"><span class="sec-n">06</span> What This Means for Project Management</h2>
+
+  <p class="r">The implications for day-to-day project management are concrete. A Gantt chart for this project looks different from one for a conventional research project — not because the phases are absent, but because the milestones within each phase are defined by <em>outputs produced</em> rather than <em>dates reached</em>. Phase 2 is not complete when a calendar date passes; it is complete when every DFD component has been systematically evaluated against all STRIDE categories. This output-driven scheduling is better suited to the uncertainties of frontier research than time-driven scheduling.</p>
+
+  <p class="r">Risk management also looks different. Conventional research risks — participant dropout, access issues, equipment failure — are present but secondary. The primary risks in this project are methodological: the risk that a significant new AI attack vector is published during the research period that the current framework does not capture; the risk that a major healthcare data breach occurs that renders current threat calibrations outdated; the risk that HIPAA regulatory guidance is updated in ways that require framework revisions.</p>
+
+  <div class="callout teal r">
+    <div class="callout-title">Methodological Risk Register — Key Items</div>
+    <p><strong>Risk 1 — Technology Drift:</strong> New AI capabilities render threat categories incomplete. <em>Mitigation:</em> Conceptual-level threat definitions; regular literature review throughout the project period rather than only at the outset.<br/><br/><strong>Risk 2 — Regulatory Change:</strong> HIPAA or GDPR guidance updated materially during the project. <em>Mitigation:</em> Framework maps to control <em>categories</em> rather than specific rule versions; changes are documented in limitations.<br/><br/><strong>Risk 3 — Scope Creep:</strong> Frontier research generates questions faster than it answers them. <em>Mitigation:</em> Research questions are fixed from the proposal phase; new questions are noted as future work rather than incorporated mid-project.</p>
+  </div>
+
+  <h2 id="s7"><span class="sec-n">07</span> A Reflection on Positioning</h2>
+
+  <p class="r">There is one further dimension to forefront research that is rarely discussed in project management literature but is practically significant: the question of how to position the work relative to what already exists. In an established field, positioning is relatively straightforward — the literature review identifies the gap and the research fills it. At the forefront, the gap is so large that a single research project cannot fill it, and claiming otherwise would be dishonest.</p>
+
+  <p class="r">This research does not claim to produce a definitive, comprehensive security framework for all AI automation in healthcare. It claims to produce a <em>systematic, reproducible, and validated starting point</em> — one that healthcare organisations can apply immediately and researchers can extend. That is not modesty; it is accuracy. And at the forefront of a discipline, an honest, well-bounded contribution that can be built upon is more valuable than an overclaimed one that cannot.</p>
+
+  <p class="r">Phillips and Pugh (2015) argue that the defining characteristic of doctoral-level research is original contribution to knowledge. At the forefront, even a contribution that says "here is a structured way to think about a problem that has not been structured before" constitutes genuine originality — and the structured approach to AI security evaluation developed in this project is precisely that.</p>
+
+  <div class="callout navy r">
+    <div class="callout-title">Concluding Reflection</div>
+    <p>The process of researching at the forefront does not fundamentally change what good research looks like — rigorous, systematic, transparent, and honest about its limitations. What it changes is the <em>source</em> of those qualities. In established research, rigour is inherited from validated precedents. At the forefront, it must be built from first principles, justified at every step, and defended not by appeal to tradition but by force of argument. That is a harder but ultimately more intellectually honest position to occupy.</p>
+  </div>
+
+  <h2 id="s8"><span class="sec-n">08</span> References</h2>
+
+  <ul class="ref-list r">
+    <li>Almalawi, A., Khan, A.I., Alsolami, F., Abushark, Y.B. and Alfakeeh, A.S. (2023) 'Cyber security threats in AI era: defending intelligent systems', <em>IEEE Access</em>, 11, pp. 34675–34697. Available at: https://doi.org/10.1109/ACCESS.2023.3264915 (Accessed: 27 March 2026).</li>
+    <li>Creswell, J.W. and Creswell, J.D. (2018) <em>Research Design: Qualitative, Quantitative, and Mixed Methods Approaches</em>. 5th edn. Thousand Oaks: Sage Publications.</li>
+    <li>HIMSS (2023) <em>2023 HIMSS Healthcare Cybersecurity Survey</em>. Available at: https://www.himss.org/resources/2023-himss-healthcare-cybersecurity-survey (Accessed: 27 March 2026).</li>
+    <li>Phillips, E.M. and Pugh, D.S. (2015) <em>How to Get a PhD: A Handbook for Students and Their Supervisors</em>. 6th edn. Maidenhead: Open University Press.</li>
+    <li>Qayyum, A., Qadir, J., Bilal, M. and Al-Fuqaha, A. (2021) 'Secure and robust machine learning for healthcare: A survey', <em>IEEE Reviews in Biomedical Engineering</em>, 14, pp. 156–180. Available at: https://doi.org/10.1109/RBME.2020.3013489 (Accessed: 27 March 2026).</li>
+    <li>Robson, C. and McCartan, K. (2016) <em>Real World Research</em>. 4th edn. Chichester: John Wiley &amp; Sons.</li>
+    <li>Shostack, A. (2014) <em>Threat Modeling: Designing for Security</em>. Indianapolis: John Wiley &amp; Sons.</li>
+    <li>U.S. Department of Health and Human Services (2013) <em>HIPAA Security Rule</em>. Available at: https://www.hhs.gov/hipaa/for-professionals/security/index.html (Accessed: 27 March 2026).</li>
+  </ul>
+
+</article>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-box">
+    <div class="sb-head">In This Post</div>
+    <div class="sb-body">
+      <div class="toc-item" onclick="document.getElementById('s1').scrollIntoView({behavior:'smooth'})"><span class="toc-n">01</span>What "Forefront" Actually Means</div>
+      <div class="toc-item" onclick="document.getElementById('s2').scrollIntoView({behavior:'smooth'})"><span class="toc-n">02</span>Standard Research & Its Assumptions</div>
+      <div class="toc-item" onclick="document.getElementById('s3').scrollIntoView({behavior:'smooth'})"><span class="toc-n">03</span>How the Project Plan Was Adapted</div>
+      <div class="toc-item" onclick="document.getElementById('s4').scrollIntoView({behavior:'smooth'})"><span class="toc-n">04</span>Adapting the Evaluation Approach</div>
+      <div class="toc-item" onclick="document.getElementById('s5').scrollIntoView({behavior:'smooth'})"><span class="toc-n">05</span>Three Tensions Frontier Research Creates</div>
+      <div class="toc-item" onclick="document.getElementById('s6').scrollIntoView({behavior:'smooth'})"><span class="toc-n">06</span>Implications for Project Management</div>
+      <div class="toc-item" onclick="document.getElementById('s7').scrollIntoView({behavior:'smooth'})"><span class="toc-n">07</span>A Reflection on Positioning</div>
+      <div class="toc-item" onclick="document.getElementById('s8').scrollIntoView({behavior:'smooth'})"><span class="toc-n">08</span>References</div>
+    </div>
+  </div>
+
+  <div class="sb-box">
+    <div class="sb-head">Key Themes</div>
+    <div class="sb-body">
+      <div class="theme-item">Technology-agnostic methodology design</div>
+      <div class="theme-item">Output-driven vs. time-driven scheduling</div>
+      <div class="theme-item">Tiered source strategy for currency vs. rigour</div>
+      <div class="theme-item">Methodological risk register</div>
+      <div class="theme-item">Honest scope and limitation positioning</div>
+    </div>
+  </div>
+
+  <div class="sb-box">
+    <div class="sb-head">Three Adaptations</div>
+    <div class="sb-body">
+      <div class="theme-item">1 · Technology-agnostic STRIDE framework</div>
+      <div class="theme-item">2 · Public documentation as primary source</div>
+      <div class="theme-item">3 · Iterative phases with output checkpoints</div>
+    </div>
+  </div>
+</aside>
+</div>
+
+
+<script>
+  const els = document.querySelectorAll('.r');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.07 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
